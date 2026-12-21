@@ -23,3 +23,5 @@
 
 .admin-footer-link{font-size:9px;color:#8995a6;letter-spacing:.08em;border-bottom:1px solid #344155;padding-bottom:3px;transition:color .2s,border-color .2s}.admin-footer-link:hover{color:#e1b0a6;border-color:#e1b0a6}
 @media(max-width:600px){.admin-footer-link{margin-right:auto}}
+
+.car-photo video{width:100%;height:100%;object-fit:contain;background:#101b2d}.car-media-controls{display:flex;align-items:center;gap:7px;padding:10px 14px 0;flex-wrap:wrap}.media-thumb,.media-video{height:29px;min-width:29px;border:1px solid #dedfdf;background:#fff;color:#667181;font-size:9px;font-weight:700;cursor:pointer}.media-thumb.selected,.media-video.selected{background:var(--navy);border-color:var(--navy);color:#fff}.media-video{padding:0 11px;margin-left:auto}
