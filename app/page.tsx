@@ -1,61 +1,89 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck } from "lucide-react";
+import { createClient } from "@/lib/supabase/client";
 
-const cars = [
-  { id: 1, name: "Toyota Harrier", year: 2018, price: 2850000, location: "Nyali, Mombasa", mileage: "68,000 km", fuel: "Petrol", type: "SUV", image: "https://images.unsplash.com/photo-1621007947382-bb3c3994e3fb?auto=format&fit=crop&w=1000&q=85", tag: "Featured" },
-  { id: 2, name: "Mazda CX-5", year: 2019, price: 2650000, location: "Mombasa", mileage: "54,000 km", fuel: "Petrol", type: "SUV", image: "https://images.unsplash.com/photo-1519641471654-76ce0107ad1b?auto=format&fit=crop&w=1000&q=85", tag: "Featured" },
-  { id: 3, name: "Toyota Fielder", year: 2017, price: 1480000, location: "Changamwe, Mombasa", mileage: "81,000 km", fuel: "Petrol", type: "Wagon", image: "https://images.unsplash.com/photo-1552519507-da3b142c6e3d?auto=format&fit=crop&w=1000&q=85", tag: "Available" },
-  { id: 4, name: "Subaru Forester", year: 2018, price: 2350000, location: "Ganjoni, Mombasa", mileage: "72,000 km", fuel: "Petrol", type: "SUV", image: "https://images.unsplash.com/photo-1511919884226-fd3cad34687c?auto=format&fit=crop&w=1000&q=85", tag: "Available" },
-  { id: 5, name: "Toyota Prado", year: 2016, price: 5350000, location: "Shimanzi, Mombasa", mileage: "96,000 km", fuel: "Diesel", type: "SUV", image: "https://images.unsplash.com/photo-1519245659620-e859806a8d3b?auto=format&fit=crop&w=1000&q=85", tag: "Premium" },
-  { id: 6, name: "Honda Vezel", year: 2020, price: 2250000, location: "Mwembe Tayari, Mombasa", mileage: "49,000 km", fuel: "Hybrid", type: "SUV", image: "https://images.unsplash.com/photo-1533473359331-0135ef1b58bf?auto=format&fit=crop&w=1000&q=85", tag: "Available" },
-];
-
-const money = (n: number) => "KSh " + n.toLocaleString("en-KE");
+type Vehicle = {
+  id: string; make: string; model: string; trim: string | null; year: number;
+  price_kes: number; mileage_km: number | null; fuel_type: string | null;
+  body_type: string | null; location: string; county: string; image_urls: string[] | null;
+};
+const money = (n: number) => "KSh " + Number(n).toLocaleString("en-KE");
 const contact = "https://wa.me/254700000000?text=Hello%20KETAM%20MOTORS";
 
 export default function Home() {
+  const [cars, setCars] = useState<Vehicle[]>([]);
+  const [loading, setLoading] = useState(true);
+  const [loadError, setLoadError] = useState(false);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All");
   const [mobileOpen, setMobileOpen] = useState(false);
-  const filtered = useMemo(() => cars.filter(c =>
-    (c.name.toLowerCase().includes(query.toLowerCase()) || c.location.toLowerCase().includes(query.toLowerCase())) &&
-    (type === "All" || c.type === type)
-  ), [query, type]);
+
+  useEffect(() => {
+    let active = true;
+    async function loadVehicles() {
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.from("vehicles")
+          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls")
+          .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false });
+        if (error) throw error;
+        if (active) setCars((data ?? []) as Vehicle[]);
+      } catch {
+        if (active) setLoadError(true);
+      } finally {
+        if (active) setLoading(false);
+      }
+    }
+    loadVehicles();
+    return () => { active = false; };
+  }, []);
+
+  const filtered = useMemo(() => cars.filter(car => {
+    const name = `${car.make} ${car.model} ${car.trim ?? ""}`.toLowerCase();
+    const q = query.toLowerCase();
+    return (name.includes(q) || car.location.toLowerCase().includes(q) || car.county.toLowerCase().includes(q)) &&
+      (type === "All" || (car.body_type ?? "").toLowerCase() === type.toLowerCase());
+  }), [cars, query, type]);
+  const types = Array.from(new Set(cars.map(car => car.body_type).filter((v): v is string => Boolean(v))));
 
   return <main>
     <header className="header">
       <a className="brand" href="#"><span className="brand-mark"><CarFront size={25}/></span><span><b>KETAM</b><small>MOTORS</small></span></a>
       <nav className={mobileOpen ? "nav nav-open" : "nav"}>
-        <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a>
-        <a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a>
-        <a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
+        <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a><a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a><a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
         <a className="nav-cta" href={contact} target="_blank" rel="noreferrer">Private enquiry <ArrowRight size={16}/></a>
       </nav>
       <button className="menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
     </header>
 
-    <section className="hero">
-      <div className="hero-shade"/>
-      <div className="hero-content">
-        <div className="eyebrow"><span/> KENYA · CURATED AUTOMOTIVE MARKETPLACE</div>
-        <h1>Drive something<br/><em>exceptional.</em></h1>
-        <p>A considered collection of pre-owned vehicles, introduced by trusted dealers.</p>
+    <section className="hero"><div className="hero-shade"/>
+      <div className="hero-content"><div className="eyebrow"><span/> KENYA · CURATED AUTOMOTIVE MARKETPLACE</div>
+        <h1>Drive something<br/><em>exceptional.</em></h1><p>A considered collection of pre-owned vehicles, introduced by trusted dealers.</p>
         <a href="#cars" className="hero-btn">Discover the collection <ArrowRight size={18}/></a>
-      </div>
-      <div className="hero-bottom"><span>TRUST MOVES US.</span><span>MOMBASA · KENYA</span></div>
+      </div><div className="hero-bottom"><span>TRUST MOVES US.</span><span>MOMBASA · KENYA</span></div>
     </section>
 
     <section className="collection section" id="cars">
-      <div className="section-heading"><div><div className="eyebrow dark">THE COLLECTION</div><h2>Selected vehicles</h2></div><span className="collection-note">Mombasa selection</span></div>
-      <div className="searchbar"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search marque, model or location"/><div className="filter-wrap"><select value={type} onChange={e => setType(e.target.value)}><option value="All">All vehicles</option><option value="SUV">SUV</option><option value="Wagon">Wagon</option></select></div></div>
-      <div className="results-line">{filtered.length} VEHICLES <span>Preview collection · Listings subject to approval</span></div>
-      <div className="car-grid">{filtered.map(car => <article className="car-card" key={car.id}>
-        <div className="car-photo"><img src={car.image} alt={car.name}/><span className="car-tag">{car.tag}</span></div>
-        <div className="car-info"><div className="car-year">{car.year} <span>·</span> {car.type}</div><h3>{car.name}</h3><div className="car-price">{money(car.price)}</div><div className="car-specs"><span><Gauge size={14}/>{car.mileage}</span><span><Fuel size={14}/>{car.fuel}</span></div><div className="car-location"><MapPin size={14}/>{car.location}</div><a className="car-action" href={`${contact}%20-%20I%20am%20interested%20in%20the%20${encodeURIComponent(car.year + " " + car.name)}`} target="_blank" rel="noreferrer">Request details <ArrowRight size={16}/></a></div>
-      </article>)}</div>
-      {filtered.length === 0 && <div className="empty">No matching vehicles.</div>}
+      <div className="section-heading"><div><div className="eyebrow dark">THE COLLECTION</div><h2>Selected vehicles</h2></div><span className="collection-note">Verified dealer listings</span></div>
+      <div className="searchbar"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search marque, model or location"/><div className="filter-wrap"><select value={type} onChange={e => setType(e.target.value)}><option value="All">All vehicles</option>{types.map(v => <option key={v} value={v}>{v}</option>)}</select></div></div>
+      <div className="results-line">{loading ? "LOADING COLLECTION" : `${filtered.length} VEHICLES`} <span>Listings are reviewed before appearing here</span></div>
+      {loadError ? <div className="empty"><ShieldCheck size={25}/><p>Our collection is temporarily unavailable. Please try again shortly.</p></div>
+      : loading ? <div className="empty"><CarFront size={28}/><p>Preparing the collection…</p></div>
+      : filtered.length === 0 ? <div className="empty"><CarFront size={28}/><p>{cars.length === 0 ? "Our first selected vehicles are being prepared. Check back soon." : "No matching vehicles. Try another search."}</p></div>
+      : <div className="car-grid">{filtered.map(car => {
+        const title = `${car.make} ${car.model}${car.trim ? " " + car.trim : ""}`;
+        const image = car.image_urls?.[0];
+        return <article className="car-card" key={car.id}>
+          <div className="car-photo">{image ? <img src={image} alt={title}/> : <div className="car-no-photo"><CarFront size={42}/><span>PHOTOGRAPHS ON REQUEST</span></div>}<span className="car-tag">Reviewed listing</span></div>
+          <div className="car-info"><div className="car-year">{car.year} <span>·</span> {car.body_type ?? "Vehicle"}</div><h3>{title}</h3><div className="car-price">{money(car.price_kes)}</div>
+            <div className="car-specs"><span><Gauge size={14}/>{car.mileage_km == null ? "Mileage on request" : `${car.mileage_km.toLocaleString("en-KE")} km`}</span><span><Fuel size={14}/>{car.fuel_type ?? "Fuel on request"}</span></div>
+            <div className="car-location"><MapPin size={14}/>{car.location}, {car.county}</div>
+            <a className="car-action" href={`${contact}%20-%20I%20am%20interested%20in%20the%20${encodeURIComponent(car.year + " " + title)}`} target="_blank" rel="noreferrer">Request details <ArrowRight size={16}/></a>
+          </div>
+        </article>;
+      })}</div>}
     </section>
 
     <section className="approach section" id="about"><div className="approach-copy"><div className="eyebrow dark">THE KETAM STANDARD</div><h2>Confidence, at every step.</h2><p>We connect you with reviewed dealers and help arrange your viewing. Independent inspection and document checks are always encouraged.</p><a href={contact} target="_blank" rel="noreferrer" className="text-link">Speak with our team <ArrowRight size={16}/></a></div><div className="approach-points"><div><span>01</span><b>Reviewed partners</b></div><div><span>02</span><b>Considered listings</b></div><div><span>03</span><b>Personal assistance</b></div></div></section>
