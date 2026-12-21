@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck, ChevronLeft, ChevronRight } from "lucide-react";
+import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Vehicle = {
@@ -21,7 +21,6 @@ export default function Home() {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
   const [videoOpen, setVideoOpen] = useState<Record<string, boolean>>({});
-  const [gallery, setGallery] = useState<{ title: string; images: string[]; index: number } | null>(null);
 
   useEffect(() => {
     let active = true;
@@ -83,7 +82,7 @@ export default function Home() {
         const isVideoOpen = Boolean(videoOpen[car.id] && car.video_url);
         return <article className="car-card" key={car.id}>
           <div className="car-photo">{isVideoOpen ? <video src={car.video_url ?? undefined} controls playsInline preload="metadata" /> : image ? <img src={image} alt={title}/> : <div className="car-no-photo"><CarFront size={42}/><span>PHOTOGRAPHS ON REQUEST</span></div>}<span className="car-tag">Reviewed listing</span></div>
-          {images.length > 0 && <div className="car-view-row"><button type="button" className="car-view-button" onClick={() => setGallery({title, images, index:0})}>View all photos <ArrowRight size={15}/></button><span>{images.length} {images.length === 1 ? "photo" : "photos"}</span></div>}
+          {images.length > 0 && <div className="car-view-row"><a className="car-view-button" href={`/vehicle/${car.id}`}>View all photos <ArrowRight size={15}/></a><span>{images.length} {images.length === 1 ? "photo" : "photos"}</span></div>}
           {(images.length > 1 || car.video_url) && <div className="car-media-controls">{images.map((photo, index) => <button type="button" key={photo + index} className={!isVideoOpen && selectedPhoto === index ? "media-thumb selected" : "media-thumb"} onClick={() => { setPhotoIndex(prev => ({...prev,[car.id]:index})); setVideoOpen(prev => ({...prev,[car.id]:false})); }} aria-label={"Show photo " + (index + 1)}>{index + 1}</button>)}{car.video_url && <button type="button" className={isVideoOpen ? "media-video selected" : "media-video"} onClick={() => setVideoOpen(prev => ({...prev,[car.id]:!prev[car.id]}))}>{isVideoOpen ? "View photos" : "▶ Watch video"}</button>}</div>}
           <div className="car-info"><div className="car-year">{car.year} <span>·</span> {car.body_type ?? "Vehicle"}</div><h3>{title}</h3><div className="car-price">{money(car.price_kes)}</div>
             <div className="car-specs"><span><Gauge size={14}/>{car.mileage_km == null ? "Mileage on request" : `${car.mileage_km.toLocaleString("en-KE")} km`}</span><span><Fuel size={14}/>{car.fuel_type ?? "Fuel on request"}</span></div>
@@ -94,17 +93,6 @@ export default function Home() {
       })}</div>}
     </section>
 
-    {gallery && <div className="photo-gallery-overlay" role="dialog" aria-modal="true" aria-label={gallery.title + " photo gallery"} onClick={() => setGallery(null)}>
-      <div className="photo-gallery" onClick={e => e.stopPropagation()}>
-        <div className="photo-gallery-head"><div><small>KETAM MOTORS · PHOTO GALLERY</small><h2>{gallery.title}</h2><span>{gallery.index + 1} / {gallery.images.length}</span></div><button type="button" className="gallery-close" onClick={() => setGallery(null)} aria-label="Close gallery"><X size={23}/></button></div>
-        <div className="photo-gallery-stage">
-          {gallery.images.length > 1 && <button type="button" className="gallery-arrow gallery-prev" onClick={() => setGallery(g => g ? {...g,index:(g.index - 1 + g.images.length) % g.images.length}:g)} aria-label="Previous photo"><ChevronLeft size={28}/></button>}
-          <img src={gallery.images[gallery.index]} alt={gallery.title + " photo " + (gallery.index + 1)}/>
-          {gallery.images.length > 1 && <button type="button" className="gallery-arrow gallery-next" onClick={() => setGallery(g => g ? {...g,index:(g.index + 1) % g.images.length}:g)} aria-label="Next photo"><ChevronRight size={28}/></button>}
-        </div>
-        <div className="photo-gallery-thumbs">{gallery.images.map((src,i)=><button type="button" key={src+i} className={gallery.index===i?"gallery-thumb active":"gallery-thumb"} onClick={()=>setGallery(g=>g?{...g,index:i}:g)} aria-label={"Open photo "+(i+1)}><img src={src} alt=""/></button>)}</div>
-      </div>
-    </div>}
 
     <section className="approach section" id="about"><div className="approach-copy"><div className="eyebrow dark">THE KETAM STANDARD</div><h2>Confidence, at every step.</h2><p>We connect you with reviewed dealers and help arrange your viewing. Independent inspection and document checks are always encouraged.</p><a href={contact} target="_blank" rel="noreferrer" className="text-link">Speak with our team <ArrowRight size={16}/></a></div><div className="approach-points"><div><span>01</span><b>Reviewed partners</b></div><div><span>02</span><b>Considered listings</b></div><div><span>03</span><b>Personal assistance</b></div></div></section>
 
