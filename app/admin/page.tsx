@@ -27,7 +27,8 @@ export default function AdminPage(){
    supabase.from("vehicles").select("id,dealer_id,make,model,year,price_kes,location,county,status,created_at,dealers(business_name)").order("created_at",{ascending:false}),
    supabase.from("enquiries").select("id,vehicle_id,buyer_name,buyer_phone,buyer_email,message,preferred_viewing_at,status,created_at,vehicles(make,model,year)").order("created_at",{ascending:false}),
    supabase.from("car_requests").select("*").order("created_at",{ascending:false}),
-   supabase.from("commission_records").select("*,dealers(business_name),vehicles(make,model,year),commission_payments(id,amount_kes,payment_method,payment_reference,paid_at)").order("sale_date",{ascending:false})
+   supabase.from("commission_records").select("*,dealers(business_name),vehicles(make,model,year),commission_payments(id,amount_kes,payment_method,payment_reference,paid_at)").order("sale_date",{ascending:false}),
+   supabase.from("commission_reminder_logs").select("*").order("created_at",{ascending:false}).limit(100)
   ]);
   if(d.error)setError(d.error.message);else setDealers((d.data??[]) as Dealer[]);
   if(v.error)setError(v.error.message);else setVehicles((v.data??[]) as unknown as Vehicle[]);
