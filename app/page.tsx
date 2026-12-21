@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/client";
 
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
-  price_kes: number; mileage_km: number | null; fuel_type: string | null;
+  price_kes: number; mileage_km: number | null; fuel_type: string | null; transmission: string | null;
   body_type: string | null; location: string; county: string; image_urls: string[] | null; video_url: string | null;
 };
 const money = (n: number) => "KSh " + Number(n).toLocaleString("en-KE");
@@ -18,6 +18,15 @@ export default function Home() {
   const [loadError, setLoadError] = useState(false);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All");
+  const [make, setMake] = useState("All");
+  const [model, setModel] = useState("All");
+  const [county, setCounty] = useState("All");
+  const [fuel, setFuel] = useState("All");
+  const [transmission, setTransmission] = useState("All");
+  const [minYear, setMinYear] = useState("");
+  const [maxYear, setMaxYear] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
   const [videoOpen, setVideoOpen] = useState<Record<string, boolean>>({});
@@ -28,7 +37,7 @@ export default function Home() {
       try {
         const supabase = createClient();
         const { data, error } = await supabase.from("vehicles")
-          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls, video_url")
+          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, transmission, body_type, location, county, image_urls, video_url")
           .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false });
         if (error) throw error;
         if (active) setCars((data ?? []) as Vehicle[]);
@@ -42,13 +51,34 @@ export default function Home() {
     return () => { active = false; };
   }, []);
 
+  const makes = Array.from(new Set(cars.map(car => car.make).filter(Boolean))).sort();
+  const models = Array.from(new Set(cars.filter(car => make === "All" || car.make === make).map(car => car.model).filter(Boolean))).sort();
+  const counties = Array.from(new Set(cars.map(car => car.county).filter(Boolean))).sort();
+  const types = Array.from(new Set(cars.map(car => car.body_type).filter((v): v is string => Boolean(v)))).sort();
+  const fuels = Array.from(new Set(cars.map(car => car.fuel_type).filter((v): v is string => Boolean(v)))).sort();
+  const transmissions = Array.from(new Set(cars.map(car => car.transmission).filter((v): v is string => Boolean(v)))).sort();
+
   const filtered = useMemo(() => cars.filter(car => {
     const name = `${car.make} ${car.model} ${car.trim ?? ""}`.toLowerCase();
-    const q = query.toLowerCase();
-    return (name.includes(q) || car.location.toLowerCase().includes(q) || car.county.toLowerCase().includes(q)) &&
-      (type === "All" || (car.body_type ?? "").toLowerCase() === type.toLowerCase());
-  }), [cars, query, type]);
-  const types = Array.from(new Set(cars.map(car => car.body_type).filter((v): v is string => Boolean(v))));
+    const q = query.trim().toLowerCase();
+    const matchesSearch = !q || name.includes(q) || car.location.toLowerCase().includes(q) || car.county.toLowerCase().includes(q);
+    return matchesSearch &&
+      (make === "All" || car.make === make) &&
+      (model === "All" || car.model === model) &&
+      (county === "All" || car.county === county) &&
+      (type === "All" || (car.body_type ?? "") === type) &&
+      (fuel === "All" || (car.fuel_type ?? "") === fuel) &&
+      (transmission === "All" || (car.transmission ?? "") === transmission) &&
+      (!minYear || car.year >= Number(minYear)) &&
+      (!maxYear || car.year <= Number(maxYear)) &&
+      (!minPrice || car.price_kes >= Number(minPrice)) &&
+      (!maxPrice || car.price_kes <= Number(maxPrice));
+  }), [cars, query, make, model, county, type, fuel, transmission, minYear, maxYear, minPrice, maxPrice]);
+
+  const clearFilters = () => {
+    setQuery(""); setMake("All"); setModel("All"); setCounty("All"); setType("All");
+    setFuel("All"); setTransmission("All"); setMinYear(""); setMaxYear(""); setMinPrice(""); setMaxPrice("");
+  };
 
   return <main>
     <header className="header">
@@ -69,7 +99,20 @@ export default function Home() {
 
     <section className="collection section" id="cars">
       <div className="section-heading"><div><div className="eyebrow dark">THE COLLECTION</div><h2>Selected vehicles</h2></div><span className="collection-note">Verified dealer listings</span></div>
-      <div className="searchbar"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search marque, model or location"/><div className="filter-wrap"><select value={type} onChange={e => setType(e.target.value)}><option value="All">All vehicles</option>{types.map(v => <option key={v} value={v}>{v}</option>)}</select></div></div>
+      <div className="searchbar"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search make, model or location"/></div>
+      <div className="vehicle-filter-panel" aria-label="Filter vehicles">
+        <label><span>Make</span><select value={make} onChange={e => { setMake(e.target.value); setModel("All"); }}><option value="All">All makes</option>{makes.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label><span>Model</span><select value={model} onChange={e => setModel(e.target.value)}><option value="All">All models</option>{models.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label><span>County</span><select value={county} onChange={e => setCounty(e.target.value)}><option value="All">All counties</option>{counties.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label><span>Body type</span><select value={type} onChange={e => setType(e.target.value)}><option value="All">All body types</option>{types.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label><span>Fuel</span><select value={fuel} onChange={e => setFuel(e.target.value)}><option value="All">Any fuel</option>{fuels.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label><span>Transmission</span><select value={transmission} onChange={e => setTransmission(e.target.value)}><option value="All">Any transmission</option>{transmissions.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
+        <label><span>Year from</span><input type="number" inputMode="numeric" placeholder="e.g. 2015" value={minYear} onChange={e => setMinYear(e.target.value)} /></label>
+        <label><span>Year to</span><input type="number" inputMode="numeric" placeholder="Any year" value={maxYear} onChange={e => setMaxYear(e.target.value)} /></label>
+        <label><span>Min price (KSh)</span><input type="number" inputMode="numeric" min="0" placeholder="No minimum" value={minPrice} onChange={e => setMinPrice(e.target.value)} /></label>
+        <label><span>Max price (KSh)</span><input type="number" inputMode="numeric" min="0" placeholder="No maximum" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
+        <button type="button" onClick={clearFilters}>Clear filters</button>
+      </div>
       <div className="results-line">{loading ? "LOADING COLLECTION" : `${filtered.length} VEHICLES`} <span>Listings are reviewed before appearing here</span></div>
       {loadError ? <div className="empty"><ShieldCheck size={25}/><p>Our collection is temporarily unavailable. Please try again shortly.</p></div>
       : loading ? <div className="empty"><CarFront size={28}/><p>Preparing the collection…</p></div>
