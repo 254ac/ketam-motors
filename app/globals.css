@@ -262,3 +262,96 @@
 
 /* Dealer agreement register */
 .admin-agreement-panel{background:#fff;border:1px solid #e5e3df;padding:23px;margin-bottom:18px}.admin-agreement-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:13px;padding:20px 0;border-bottom:1px solid #efede8}.admin-agreement-form label{display:grid;gap:7px;font-size:10px;font-weight:700;color:#4e5a6a;min-width:0}.admin-agreement-form input,.admin-agreement-form select{width:100%;min-width:0;border:1px solid #dedfdf;background:#fff;padding:12px;color:#172033;font-size:11px;border-radius:0}.admin-agreement-form .wide{grid-column:1/-1}.admin-agreement-form button{grid-column:1/-1;min-height:44px;border:0;background:var(--navy);color:#fff;font-size:10px;font-weight:800;letter-spacing:.08em;cursor:pointer}.admin-agreement-check{display:flex!important;align-items:center;gap:10px!important;padding:11px;background:#f5f4f1;line-height:1.5}.admin-agreement-check input{width:17px;height:17px;flex:none}.admin-agreement-list{display:grid;gap:10px;margin-top:16px}@media(max-width:600px){.admin-agreement-panel{padding:17px}.admin-agreement-form{grid-template-columns:1fr}.admin-agreement-form .wide,.admin-agreement-form button{grid-column:auto}}
+
+
+/* KETAM premium homepage refinement */
+main .header{height:94px;padding-inline:max(8vw,26px);border-bottom:1px solid #e9edf2;box-shadow:0 4px 22px rgba(11,23,48,.035)}
+main .brand{gap:13px}
+main .brand-mark{width:54px!important;height:54px!important;border-radius:7px;background:#0b1730;color:#fff;border:1px solid rgba(255,255,255,.18);border-bottom:4px solid #c6283d;box-shadow:0 7px 18px rgba(11,23,48,.16);display:grid;place-items:center;flex:none}
+main .brand-mark svg{width:84%;height:84%;display:block}
+main .brand-wordmark b{font:900 25px/1 Manrope,sans-serif;letter-spacing:.13em;color:#0b1730;display:block}
+main .brand-wordmark small{font:800 10px/1 Manrope,sans-serif;letter-spacing:.48em;color:#c6283d;display:block;margin-top:7px}
+main .nav{gap:clamp(18px,2.5vw,38px)}
+main .nav a{font-size:11px;letter-spacing:.025em}
+main .nav-cta{border:1px solid #0b1730;padding:14px 18px;background:#0b1730;color:#fff!important}
+main .nav-cta:hover{background:#c6283d;border-color:#c6283d;color:#fff!important}
+main .hero{min-height:690px;background-position:center 57%;isolation:isolate}
+main .hero-shade{background:linear-gradient(90deg,rgba(5,13,28,.97) 0%,rgba(7,18,38,.88) 38%,rgba(7,18,38,.40) 72%,rgba(7,18,38,.16) 100%)}
+main .hero-content{padding:105px max(10vw,30px);max-width:850px}
+main .hero .eyebrow{color:#f0c5c8;font-size:10px;letter-spacing:.24em}
+main .hero h1{font-size:clamp(60px,8vw,104px);line-height:.99;letter-spacing:-.075em;margin:31px 0 22px;text-shadow:0 5px 25px rgba(0,0,0,.16)}
+main .hero h1 em{color:#f0c4c7}
+main .hero-content>p{font-size:15px;line-height:1.9;max-width:430px;color:#e0e5ed}
+main .hero-btn{margin-top:31px;padding:19px 24px;min-height:58px;background:#c6283d;box-shadow:0 12px 28px rgba(198,40,61,.23);transition:transform .2s,background .2s}
+main .hero-btn:hover{background:#a91f32;transform:translateY(-2px)}
+main .hero-bottom{padding:21px max(10vw,30px);background:linear-gradient(90deg,rgba(5,13,28,.38),transparent);font-size:9px;letter-spacing:.24em}
+main .collection{padding-top:105px;padding-bottom:105px;background:#f5f7fa}
+main .section-heading{margin-bottom:34px}
+main .section-heading h2,main .approach h2{font-size:clamp(34px,4vw,49px);letter-spacing:-.06em}
+main .collection-note{border-left:2px solid #c6283d;padding:9px 0 9px 14px;color:#4e5b6e;font-weight:600;letter-spacing:.03em}
+main .searchbar{height:64px;border:1px solid #dce2eb;box-shadow:0 8px 24px rgba(11,23,48,.04);padding-inline:22px}
+main .searchbar input{font-size:13px}
+main .vehicle-filter-panel{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px;padding:19px;background:#fff;border:1px solid #e1e6ed;margin-top:13px;box-shadow:0 8px 24px rgba(11,23,48,.035)}
+main .vehicle-filter-panel label{display:flex;flex-direction:column;gap:7px;min-width:0}
+main .vehicle-filter-panel label>span{font-size:9px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:#657187}
+main .vehicle-filter-panel input,main .vehicle-filter-panel select{height:40px;min-width:0;width:100%;border:1px solid #e1e5eb;background:#fbfcfd;padding:0 10px;color:#17243a;font-size:11px;outline:none}
+main .vehicle-filter-panel input:focus,main .vehicle-filter-panel select:focus{border-color:#c6283d}
+main .vehicle-filter-panel>button{align-self:end;height:40px;background:#0b1730;color:#fff;border:1px solid #0b1730;font-size:10px;font-weight:700;cursor:pointer}
+main .results-line{display:flex;justify-content:space-between;align-items:center;gap:15px;margin:28px 0 17px}
+main .results-line>div{font-size:10px}
+main .results-line span{font-size:10px}
+main .sort-control{display:flex;align-items:center;gap:10px;font-size:9px;letter-spacing:.12em;color:#59677c}
+main .sort-control select{border:1px solid #dfe4eb;background:#fff;padding:9px 11px;color:#17243a;font-size:10px}
+main .car-grid{gap:24px}
+main .car-card{border:1px solid #e0e5ec;box-shadow:0 8px 25px rgba(11,23,48,.035);transition:transform .25s,box-shadow .25s}
+main .car-card:hover{transform:translateY(-5px);box-shadow:0 20px 42px rgba(11,23,48,.11)}
+main .car-photo{height:230px;background:#e4e9ef}
+main .car-photo img{transition:transform .5s}
+main .car-card:hover .car-photo img{transform:scale(1.035)}
+main .car-tag{border-left:3px solid #c6283d;box-shadow:0 4px 12px rgba(0,0,0,.08)}
+main .car-info{padding:23px}
+main .car-info h3{font-size:20px}
+main .car-price{font-size:20px;color:#c6283d}
+main .car-action{padding-top:17px}
+main .approach{padding-top:100px;padding-bottom:100px;gap:10%}
+main .approach-copy>p{font-size:14px;line-height:2;color:#667286}
+main .approach-points>div{padding:24px 0}
+main .approach-points span{font-size:13px}
+main .approach-points b{font-size:15px}
+main .dealer-band{padding:92px max(10vw,30px);background:radial-gradient(circle at 78% 45%,#1c3154 0%,#0b1730 52%);position:relative}
+main .dealer-band:before{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 40%,rgba(198,40,61,.10));pointer-events:none}
+main .dealer-band>div{position:relative;z-index:1}
+main .dealer-band h2{font-size:clamp(42px,5vw,61px);line-height:1.05}
+main .dealer-band p{font-size:13px;line-height:1.9}
+main .dealer-btn{padding:18px 22px;background:#c6283d}
+main .dealer-art{width:310px;height:280px;border-color:#ffffff35;color:#e8a6ad}
+main .dealer-art>svg{width:130px;height:130px}
+main footer{padding:43px max(8vw,25px);border-top:1px solid #e7ebf0;background:#fff;color:#627087}
+main footer .brand-mark{width:48px!important;height:48px!important}
+main footer p{color:#c6283d;font-weight:700;letter-spacing:.04em}
+main footer>small{color:#8792a2}
+main .admin-footer-link{font-size:9px;color:#8b95a4}
+@media(max-width:900px){main .vehicle-filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}main .car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:600px){
+ main .header{height:76px;padding:0 18px}
+ main .brand-mark{width:48px!important;height:48px!important}
+ main .brand-wordmark b{font-size:22px}
+ main .brand-wordmark small{font-size:9px}
+ main .hero{min-height:620px;background-position:61% center}
+ main .hero-shade{background:linear-gradient(90deg,rgba(5,13,28,.94),rgba(7,18,38,.72) 70%,rgba(7,18,38,.45))}
+ main .hero-content{padding:75px 24px}
+ main .hero h1{font-size:clamp(54px,13vw,70px)}
+ main .hero-content>p{font-size:13px;max-width:330px}
+ main .hero-bottom{padding:16px 23px}
+ main .collection{padding-top:70px;padding-bottom:70px}
+ main .vehicle-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr));padding:13px;gap:10px}
+ main .results-line{align-items:flex-start;flex-direction:column}
+ main .sort-control{width:100%;justify-content:space-between}
+ main .sort-control select{flex:1;max-width:65%}
+ main .car-grid{grid-template-columns:1fr}
+ main .car-photo{height:235px}
+ main .approach{padding-top:70px;padding-bottom:70px}
+ main .dealer-band{padding:65px 24px}
+ main .dealer-art{width:240px;height:220px}
+ main footer{padding:32px 22px}
+}
