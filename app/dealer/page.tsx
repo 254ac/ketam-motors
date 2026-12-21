@@ -41,6 +41,7 @@ export default function DealerPortal() {
   const [profile, setProfile] = useState({ business_name: "", contact_name: "", phone: "", location: "", county: "Mombasa", description: "" });
   const [car, setCar] = useState({ make: "", model: "", trim: "", year: String(new Date().getFullYear()), price_kes: "", mileage_km: "", fuel_type: "Petrol", transmission: "Automatic", body_type: "SUV", location: "", county: "Mombasa", description: "" });
   const [photos, setPhotos] = useState<FileList | null>(null);
+  const [video, setVideo] = useState<File | null>(null);
 
   useEffect(() => {
     supabase.auth.getSession().then(({ data }) => {
@@ -115,8 +116,9 @@ export default function DealerPortal() {
     setBusy(true); setError(""); setNotice("");
     try {
       const imageUrls: string[] = [];
+      if (photos && photos.length > 5) throw new Error("Please select no more than 5 photos.");
       if (photos?.length) {
-        for (const file of Array.from(photos).slice(0, 8)) {
+        for (const file of Array.from(photos)) {
           if (!file.type.startsWith("image/")) throw new Error("Please upload image files only.");
           if (file.size > 8 * 1024 * 1024) throw new Error("Each photo must be smaller than 8 MB.");
           const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, "-");
@@ -127,17 +129,27 @@ export default function DealerPortal() {
           imageUrls.push(data.publicUrl);
         }
       }
+      let videoUrl: string | null = null;
+      if (video) {
+        if (!["video/mp4", "video/webm", "video/quicktime"].includes(video.type)) throw new Error("Please upload an MP4, WebM or MOV video.");
+        if (video.size > 50 * 1024 * 1024) throw new Error("The video must be smaller than 50 MB.");
+        const safeName = video.name.replace(/[^a-zA-Z0-9._-]/g, "-");
+        const path = user!.id + "/" + crypto.randomUUID() + "-" + safeName;
+        const { error: uploadError } = await supabase.storage.from("vehicle-photos").upload(path, video, { upsert: false, contentType: video.type });
+        if (uploadError) throw uploadError;
+        videoUrl = supabase.storage.from("vehicle-photos").getPublicUrl(path).data.publicUrl;
+      }
       const payload = {
         dealer_id: dealer.id, make: car.make.trim(), model: car.model.trim(), trim: car.trim.trim() || null,
         year: Number(car.year), price_kes: Number(car.price_kes), mileage_km: car.mileage_km ? Number(car.mileage_km) : null,
         fuel_type: car.fuel_type, transmission: car.transmission, body_type: car.body_type,
         location: car.location.trim(), county: car.county, description: car.description.trim() || null,
-        image_urls: imageUrls, status: "pending"
+        image_urls: imageUrls, video_url: videoUrl, status: "pending"
       };
       const { error: insertError } = await supabase.from("vehicles").insert(payload);
       if (insertError) throw insertError;
       setNotice("Vehicle submitted for review. It will appear publicly only after KETAM approval.");
-      setShowVehicleForm(false); setPhotos(null);
+      setShowVehicleForm(false); setPhotos(null); setVideo(null);
       setCar({ make: "", model: "", trim: "", year: String(new Date().getFullYear()), price_kes: "", mileage_km: "", fuel_type: "Petrol", transmission: "Automatic", body_type: "SUV", location: "", county: dealer.county, description: "" });
       await loadDealer(user!.id);
     } catch (e) { setError(e instanceof Error ? e.message : "Unable to submit vehicle."); }
@@ -202,7 +214,8 @@ export default function DealerPortal() {
                 {field("Vehicle location / area", car.location, v => setCar({...car,location:v}))}
                 <label className="dealer-field"><span>County</span><select value={car.county} onChange={e => setCar({...car,county:e.target.value})}><option>Mombasa</option><option>Nairobi</option><option>Kilifi</option><option>Kwale</option><option>Kiambu</option><option>Nakuru</option><option>Kisumu</option><option>Uasin Gishu</option><option>Other</option></select></label>
                 <label className="dealer-field dealer-wide"><span>Description</span><textarea rows={3} value={car.description} onChange={e => setCar({...car,description:e.target.value})}/></label>
-                <label className="dealer-field dealer-wide"><span>Vehicle photos (up to 8, max 8 MB each)</span><input type="file" accept="image/*" multiple onChange={e => setPhotos(e.target.files)}/><small className="dealer-hint">Use clear, current photos of the actual vehicle.</small></label>
+                <label className="dealer-field dealer-wide"><span>Vehicle photos (up to 5, max 8 MB each)</span><input type="file" accept="image/*" multiple onChange={e => setPhotos(e.target.files)}/><small className="dealer-hint">Select up to five clear, current photos of the actual vehicle.</small></label>
+                <label className="dealer-field dealer-wide"><span>Vehicle video (optional, max 50 MB)</span><input type="file" accept="video/mp4,video/webm,video/quicktime" onChange={e => setVideo(e.target.files?.[0] ?? null)}/><small className="dealer-hint">MP4, WebM or MOV. A short walk-around video helps buyers see more.</small></label>
               </div>
               <div className="dealer-form-actions"><button type="button" className="dealer-cancel" onClick={() => setShowVehicleForm(false)}>Cancel</button><button className="dealer-submit" disabled={busy}>{busy ? "UPLOADING…" : "Submit vehicle for review"} <UploadCloud size={16}/></button></div>
             </form>}
