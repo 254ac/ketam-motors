@@ -6,7 +6,7 @@ import { ArrowLeft, Check, LogOut, ShieldCheck, X, Trash2, RotateCcw, CalendarCl
 
 const supabase = createClient();
 type Dealer = { id:string; business_name:string; contact_name:string; phone:string; email:string|null; location:string; county:string; verification_status:string; created_at:string };
-type Vehicle = { id:string; make:string; model:string; year:number; price_kes:number; location:string; county:string; status:string; created_at:string; dealers?:{business_name:string}|null };
+type Vehicle = { id:string; dealer_id:string; make:string; model:string; year:number; price_kes:number; location:string; county:string; status:string; created_at:string; dealers?:{business_name:string}|null };
 type CarRequest = { id:string; buyer_name:string; buyer_phone:string; buyer_email:string|null; make:string; model:string|null; min_year:number|null; max_year:number|null; budget_min_kes:number|null; budget_max_kes:number|null; county:string; fuel_type:string|null; transmission:string|null; body_type:string|null; notes:string|null; status:"new"|"reviewing"|"matched"|"closed"|"spam"; created_at:string };
 type Enquiry = { id:string; vehicle_id:string|null; buyer_name:string; buyer_phone:string; buyer_email:string|null; message:string|null; preferred_viewing_at:string|null; status:"new"|"contacted"|"viewing_arranged"|"closed"|"spam"; created_at:string; vehicles?:{make:string;model:string;year:number}|null };\ntype Commission = {id:string;dealer_id:string;vehicle_id:string;enquiry_id:string|null;sale_date:string;sale_price_kes:number;commission_type:"fixed"|"percentage";commission_rate:number;commission_amount_kes:number;amount_paid_kes:number;payment_method:string|null;payment_reference:string|null;notes:string|null;created_at:string;dealers?:{business_name:string}|null;vehicles?:{make:string;model:string;year:number}|null};
 
@@ -19,7 +19,7 @@ export default function AdminPage(){
   setError("");
   const [d,v,q,r,c]=await Promise.all([
    supabase.from("dealers").select("id,business_name,contact_name,phone,email,location,county,verification_status,created_at").order("created_at",{ascending:false}),
-   supabase.from("vehicles").select("id,make,model,year,price_kes,location,county,status,created_at,dealers(business_name)").order("created_at",{ascending:false}),
+   supabase.from("vehicles").select("id,dealer_id,make,model,year,price_kes,location,county,status,created_at,dealers(business_name)").order("created_at",{ascending:false}),
    supabase.from("enquiries").select("id,vehicle_id,buyer_name,buyer_phone,buyer_email,message,preferred_viewing_at,status,created_at,vehicles(make,model,year)").order("created_at",{ascending:false}),
    supabase.from("car_requests").select("*").order("created_at",{ascending:false})
   ]);
@@ -38,7 +38,7 @@ export default function AdminPage(){
   e.preventDefault();if(!saleVehicle||!salePrice||!commissionAmount){setError("Select a vehicle and enter the sale and commission amounts.");return}
   const vehicle=vehicles.find(v=>v.id===saleVehicle);if(!vehicle){setError("Selected vehicle could not be found.");return}
   setBusy(true);setError("");setNotice("");
-  const payload={dealer_id:(vehicle as any).dealer_id??undefined,vehicle_id:saleVehicle,enquiry_id:saleEnquiry||null,sale_date:saleDate,sale_price_kes:Number(salePrice),commission_type:"fixed",commission_rate:Number(commissionAmount),commission_amount_kes:Number(commissionAmount),notes:commissionNotes||null};
+  const payload={dealer_id:vehicle.dealer_id,vehicle_id:saleVehicle,enquiry_id:saleEnquiry||null,sale_date:saleDate,sale_price_kes:Number(salePrice),commission_type:"fixed",commission_rate:Number(commissionAmount),commission_amount_kes:Number(commissionAmount),notes:commissionNotes||null};
   const {error}=await supabase.from("commission_records").insert(payload);
   if(error)setError(error.message);else{setNotice("KETAM commission record created.");setSaleVehicle("");setSaleEnquiry("");setSalePrice("");setCommissionAmount("20000");setCommissionNotes("");await loadAll()}
   setBusy(false);
