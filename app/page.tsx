@@ -54,7 +54,7 @@ export default function Home() {
     <header className="header">
       <a className="brand" href="#"><span className="brand-mark"><CarFront size={25}/></span><span><b>KETAM</b><small>MOTORS</small></span></a>
       <nav className={mobileOpen ? "nav nav-open" : "nav"}>
-        <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a><a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a><a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
+        <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a><a href="/request-car" onClick={() => setMobileOpen(false)}>Request a car</a><a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a><a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
         <a className="nav-cta" href={contact} target="_blank" rel="noreferrer">Private enquiry <ArrowRight size={16}/></a>
       </nav>
       <button className="menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
