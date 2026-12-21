@@ -94,3 +94,15 @@
 /* Dealer buyer-enquiry workspace */
 .dealer-enquiries-head{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-top:36px;padding:0 0 14px;border-bottom:1px solid #e7e5e0}.dealer-enquiries-head small{font-size:9px;color:var(--red);font-weight:800;letter-spacing:.18em}.dealer-enquiries-head h3{font:700 20px Manrope;margin:7px 0 0}.dealer-enquiries-head>span{font-size:10px;color:#7e8793}.dealer-enquiry-list{display:grid;gap:12px;margin-top:14px}.dealer-enquiry-card{border:1px solid #e8e6e1;padding:17px;background:#fff}.dealer-enquiry-top{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}.dealer-enquiry-top small{font-size:8px;color:#89919b;letter-spacing:.1em}.dealer-enquiry-top h4{font-size:14px;margin:6px 0 0}.dealer-buyer-name{font-size:12px;font-weight:800;margin:15px 0 7px}.dealer-buyer-links{display:flex;flex-wrap:wrap;gap:13px}.dealer-buyer-links a{display:inline-flex;align-items:center;gap:6px;color:#9b4b53;font-size:11px;font-weight:700}.dealer-viewing-request{font-size:10px;color:#536174;margin:12px 0 0}.dealer-buyer-message{font-size:11px;line-height:1.65;color:#647080;background:#f7f6f3;padding:11px;margin:12px 0 0}.dealer-enquiry-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}.dealer-enquiry-action{border:1px solid #dcdedc;background:#fff;padding:9px 11px;color:#596575;font-size:9px;font-weight:700;cursor:pointer}.dealer-enquiry-action.primary{background:var(--navy);border-color:var(--navy);color:#fff}.dealer-enquiry-action:disabled{opacity:.5;cursor:wait}
 @media(max-width:600px){.dealer-enquiries-head{align-items:flex-start}.dealer-enquiry-card{padding:14px}.dealer-enquiry-actions{display:grid;grid-template-columns:1fr}.dealer-enquiry-action{width:100%}}
+
+
+/* Dealer dashboard: distinct work areas */
+.dealer-section-tabs{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 25px;padding:6px;background:#f5f4f0;border:1px solid #e7e5e0}
+.dealer-section-tabs button{min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;border:1px solid transparent;background:transparent;color:#687383;font-size:11px;font-weight:800;cursor:pointer}
+.dealer-section-tabs button span{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 6px;border-radius:20px;background:#e9e7e1;color:#697382;font-size:9px}
+.dealer-section-tabs button.active{background:#fff;border-color:#e4e2dc;color:var(--navy);box-shadow:0 3px 12px #1720330a}
+.dealer-section-tabs button.active span{background:var(--navy);color:#fff}
+.dealer-section-content{min-height:190px}
+.dealer-enquiries-head{margin-top:0}
+.dealer-enquiries-note{font-size:11px;line-height:1.65;color:#788292;margin:14px 0 0}
+@media(max-width:600px){.dealer-section-tabs{gap:5px;padding:4px}.dealer-section-tabs button{min-height:52px;gap:6px;font-size:10px}.dealer-section-tabs button svg{width:14px;height:14px}}
