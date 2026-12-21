@@ -50,7 +50,6 @@ export default function DealerPortal() {
   const [error, setError] = useState("");
   const [showVehicleForm, setShowVehicleForm] = useState(false);
   const [activeSection, setActiveSection] = useState<"vehicles" | "enquiries">("vehicles");
-  const [menuOpen, setMenuOpen] = useState(false);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [profile, setProfile] = useState({ business_name: "", contact_name: "", phone: "", location: "", county: "Mombasa", description: "" });
@@ -232,15 +231,10 @@ export default function DealerPortal() {
           <div className="dealer-dashboard">
             <div className="dealer-dashboard-head"><div><small>DEALER DASHBOARD</small><h2>{dealer.business_name}</h2><p>{dealer.location}, {dealer.county} · {dealer.phone}</p></div><button className="dealer-signout" onClick={signOut}><LogOut size={15}/> Sign out</button></div>
             <div className="dealer-status"><span className={"dealer-status-dot " + dealer.verification_status}/><div><b>{dealer.verification_status === "verified" ? "Verified dealer" : dealer.verification_status === "pending" ? "Verification in progress" : "Account requires attention"}</b><small>{dealer.verification_status === "verified" ? "You can submit vehicles for review." : dealer.verification_status === "pending" ? "Our team is reviewing your business details. Vehicle submissions unlock after approval." : "Please contact the KETAM team for assistance."}</small></div></div>
-            <div className="dealer-menu-wrap">
-              <button type="button" className="dealer-menu-trigger" aria-expanded={menuOpen} aria-label="Open dealer menu" onClick={() => setMenuOpen(!menuOpen)}>
-                {menuOpen ? <X size={19}/> : <Menu size={19}/>} <span>MENU</span>
-              </button>
-              {menuOpen && <nav className="dealer-menu-dropdown" aria-label="Dealer dashboard menu">
-                <button type="button" className={activeSection === "vehicles" ? "active" : ""} onClick={() => {setActiveSection("vehicles");setMenuOpen(false);}}><CarFront size={17}/><span>My vehicles</span><small>{vehicles.length}</small></button>
-                <button type="button" className={activeSection === "enquiries" ? "active" : ""} onClick={() => {setActiveSection("enquiries");setMenuOpen(false);}}><ShieldCheck size={17}/><span>Controlled enquiries</span><small>{enquiries.length}</small></button>
-              </nav>}
-            </div>
+            <nav className="dealer-section-tabs" aria-label="Dealer dashboard sections">
+              <button type="button" className={activeSection === "vehicles" ? "active" : ""} onClick={() => setActiveSection("vehicles")}><CarFront size={16}/> My vehicles <span>{vehicles.length}</span></button>
+              <button type="button" className={activeSection === "enquiries" ? "active" : ""} onClick={() => setActiveSection("enquiries")}><ShieldCheck size={16}/> Controlled enquiries <span>{enquiries.length}</span></button>
+            </nav>
             {activeSection === "vehicles" && <>
             <div className="dealer-list-head"><div><small>YOUR INVENTORY</small><h3>Vehicle submissions</h3></div>{dealer.verification_status === "verified" && <button className="dealer-add" onClick={() => setShowVehicleForm(!showVehicleForm)}><Plus size={16}/> Add vehicle</button>}</div>
             {showVehicleForm && <form className="dealer-form vehicle-form" onSubmit={submitVehicle}>
