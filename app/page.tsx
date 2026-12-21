@@ -27,6 +27,7 @@ export default function Home() {
   const [maxYear, setMaxYear] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
+  const [sortOrder, setSortOrder] = useState("newest");
   const [mobileOpen, setMobileOpen] = useState(false);
   const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
   const [videoOpen, setVideoOpen] = useState<Record<string, boolean>>({});
@@ -72,8 +73,14 @@ export default function Home() {
       (!minYear || car.year >= Number(minYear)) &&
       (!maxYear || car.year <= Number(maxYear)) &&
       (!minPrice || car.price_kes >= Number(minPrice)) &&
-      (!maxPrice || car.price_kes <= Number(maxPrice));
-  }), [cars, query, make, model, county, type, fuel, transmission, minYear, maxYear, minPrice, maxPrice]);
+      (!maxPrice || car.price_kes <= Number(maxPrice))
+  }).sort((a, b) => {
+    if (sortOrder === "price_low") return a.price_kes - b.price_kes;
+    if (sortOrder === "price_high") return b.price_kes - a.price_kes;
+    if (sortOrder === "year_new") return b.year - a.year;
+    if (sortOrder === "year_old") return a.year - b.year;
+    return 0;
+  }), [cars, query, make, model, county, type, fuel, transmission, minYear, maxYear, minPrice, maxPrice, sortOrder]);
 
   const clearFilters = () => {
     setQuery(""); setMake("All"); setModel("All"); setCounty("All"); setType("All");
@@ -113,7 +120,7 @@ export default function Home() {
         <label><span>Max price (KSh)</span><input type="number" inputMode="numeric" min="0" placeholder="No maximum" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
         <button type="button" onClick={clearFilters}>Clear filters</button>
       </div>
-      <div className="results-line">{loading ? "LOADING COLLECTION" : `${filtered.length} VEHICLES`} <span>Listings are reviewed before appearing here</span></div>
+      <div className="results-line"><div>{loading ? "LOADING COLLECTION" : `${filtered.length} VEHICLES`} <span>Listings are reviewed before appearing here</span></div><label className="sort-control">SORT BY <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}><option value="newest">Recommended</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="year_new">Newest year</option><option value="year_old">Oldest year</option></select></label></div>
       {loadError ? <div className="empty"><ShieldCheck size={25}/><p>Our collection is temporarily unavailable. Please try again shortly.</p></div>
       : loading ? <div className="empty"><CarFront size={28}/><p>Preparing the collection…</p></div>
       : filtered.length === 0 ? <div className="empty"><CarFront size={28}/><p>{cars.length === 0 ? "Our first selected vehicles are being prepared. Check back soon." : "No matching vehicles. Try another search."}</p></div>
