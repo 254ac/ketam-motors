@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react";
 import Link from "next/link";
 import { useParams } from "next/navigation";
-import { ArrowLeft, ArrowRight, CarFront, MapPin, Gauge, Fuel } from "lucide-react";
+import { ArrowLeft, ArrowRight, CarFront, MapPin, Gauge, Fuel, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Vehicle = {
@@ -22,6 +22,14 @@ export default function VehiclePage() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [activePhoto, setActivePhoto] = useState(0);
+  const [buyerName, setBuyerName] = useState("");
+  const [buyerPhone, setBuyerPhone] = useState("");
+  const [buyerEmail, setBuyerEmail] = useState("");
+  const [buyerMessage, setBuyerMessage] = useState("");
+  const [viewingAt, setViewingAt] = useState("");
+  const [sending, setSending] = useState(false);
+  const [enquiryError, setEnquiryError] = useState("");
+  const [enquirySent, setEnquirySent] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -45,6 +53,17 @@ export default function VehiclePage() {
   const title = car.make + " " + car.model + (car.trim ? " " + car.trim : "");
   const images = car.image_urls ?? [];
   const selected = images[activePhoto];
+
+  async function submitEnquiry(e: React.FormEvent<HTMLFormElement>) {
+    e.preventDefault(); setSending(true); setEnquiryError(""); setEnquirySent(false);
+    try {
+      const supabase = createClient();
+      const { error } = await supabase.from("enquiries").insert({ vehicle_id: car!.id, buyer_name: buyerName.trim(), buyer_phone: buyerPhone.trim(), buyer_email: buyerEmail.trim() || null, message: buyerMessage.trim() || null, preferred_viewing_at: viewingAt ? new Date(viewingAt).toISOString() : null });
+      if (error) throw error;
+      setEnquirySent(true); setBuyerName(""); setBuyerPhone(""); setBuyerEmail(""); setBuyerMessage(""); setViewingAt("");
+    } catch (err) { setEnquiryError(err instanceof Error ? err.message : "We could not send your enquiry. Please try again."); }
+    finally { setSending(false); }
+  }
 
   return <main className="vehicle-detail-page">
     <header className="vehicle-detail-header">
@@ -70,8 +89,20 @@ export default function VehiclePage() {
         <div><small>MILEAGE</small><b><Gauge size={15}/>{car.mileage_km == null ? "On request" : car.mileage_km.toLocaleString("en-KE")+" km"}</b></div>
         <div><small>FUEL</small><b><Fuel size={15}/>{car.fuel_type ?? "On request"}</b></div>
       </section>
-      <a className="vehicle-enquiry-button" href={contact+"%20-%20I%20am%20interested%20in%20the%20"+encodeURIComponent(car.year+" "+title)} target="_blank" rel="noreferrer">Enquire about this vehicle <ArrowRight size={17}/></a>
-      <p className="vehicle-detail-note">We recommend an independent mechanical inspection and official vehicle-document checks before purchase.</p>
+      <section className="buyer-enquiry-panel" id="enquire">
+        <div className="buyer-enquiry-heading"><div className="vehicle-detail-kicker">PRIVATE ENQUIRY</div><h2>Interested in this vehicle?</h2><p>Send your details and our team will connect you with the relevant dealer.</p></div>
+        {enquirySent && <div className="enquiry-success"><CheckCircle2 size={18}/> Your enquiry has been received. The KETAM team will be in touch.</div>}
+        {enquiryError && <div className="enquiry-error">{enquiryError}</div>}
+        <form className="buyer-enquiry-form" onSubmit={submitEnquiry}>
+          <label>Your name<input value={buyerName} onChange={e=>setBuyerName(e.target.value)} required maxLength={100} placeholder="Full name"/></label>
+          <label>Phone number<input value={buyerPhone} onChange={e=>setBuyerPhone(e.target.value)} required type="tel" maxLength={30} placeholder="07xx xxx xxx"/></label>
+          <label>Email address <span>(optional)</span><input value={buyerEmail} onChange={e=>setBuyerEmail(e.target.value)} type="email" maxLength={150} placeholder="you@example.com"/></label>
+          <label>Preferred viewing date & time <span>(optional)</span><input value={viewingAt} onChange={e=>setViewingAt(e.target.value)} type="datetime-local" min={new Date().toISOString().slice(0,16)}/></label>
+          <label className="buyer-enquiry-wide">Message <span>(optional)</span><textarea value={buyerMessage} onChange={e=>setBuyerMessage(e.target.value)} rows={3} maxLength={1000} placeholder="Ask a question or tell us when you would like to view the car."/></label>
+          <button className="vehicle-enquiry-button" disabled={sending}>{sending ? "SENDING…" : "Send enquiry"} <ArrowRight size={17}/></button>
+        </form>
+      </section>
+      <p className="vehicle-detail-note">Your details will be used by KETAM MOTORS and the relevant dealer to respond to this enquiry. We recommend an independent mechanical inspection and official vehicle-document checks before purchase.</p>
     </div>
   </main>;
 }
