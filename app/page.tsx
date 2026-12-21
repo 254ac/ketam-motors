@@ -7,7 +7,7 @@ import { createClient } from "@/lib/supabase/client";
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
   price_kes: number; mileage_km: number | null; fuel_type: string | null;
-  body_type: string | null; location: string; county: string; image_urls: string[] | null;
+  body_type: string | null; location: string; county: string; image_urls: string[] | null; video_url: string | null;
 };
 const money = (n: number) => "KSh " + Number(n).toLocaleString("en-KE");
 const contact = "https://wa.me/254700000000?text=Hello%20KETAM%20MOTORS";
@@ -19,6 +19,8 @@ export default function Home() {
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All");
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [photoIndex, setPhotoIndex] = useState<Record<string, number>>({});
+  const [videoOpen, setVideoOpen] = useState<Record<string, boolean>>({});
 
   useEffect(() => {
     let active = true;
@@ -26,7 +28,7 @@ export default function Home() {
       try {
         const supabase = createClient();
         const { data, error } = await supabase.from("vehicles")
-          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls")
+          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls, video_url")
           .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false });
         if (error) throw error;
         if (active) setCars((data ?? []) as Vehicle[]);
@@ -74,9 +76,13 @@ export default function Home() {
       : filtered.length === 0 ? <div className="empty"><CarFront size={28}/><p>{cars.length === 0 ? "Our first selected vehicles are being prepared. Check back soon." : "No matching vehicles. Try another search."}</p></div>
       : <div className="car-grid">{filtered.map(car => {
         const title = `${car.make} ${car.model}${car.trim ? " " + car.trim : ""}`;
-        const image = car.image_urls?.[0];
+        const images = car.image_urls ?? [];
+        const selectedPhoto = Math.min(photoIndex[car.id] ?? 0, Math.max(images.length - 1, 0));
+        const image = images[selectedPhoto];
+        const isVideoOpen = Boolean(videoOpen[car.id] && car.video_url);
         return <article className="car-card" key={car.id}>
-          <div className="car-photo">{image ? <img src={image} alt={title}/> : <div className="car-no-photo"><CarFront size={42}/><span>PHOTOGRAPHS ON REQUEST</span></div>}<span className="car-tag">Reviewed listing</span></div>
+          <div className="car-photo">{isVideoOpen ? <video src={car.video_url ?? undefined} controls playsInline preload="metadata" /> : image ? <img src={image} alt={title}/> : <div className="car-no-photo"><CarFront size={42}/><span>PHOTOGRAPHS ON REQUEST</span></div>}<span className="car-tag">Reviewed listing</span></div>
+          {(images.length > 1 || car.video_url) && <div className="car-media-controls">{images.map((photo, index) => <button type="button" key={photo + index} className={!isVideoOpen && selectedPhoto === index ? "media-thumb selected" : "media-thumb"} onClick={() => { setPhotoIndex(prev => ({...prev,[car.id]:index})); setVideoOpen(prev => ({...prev,[car.id]:false})); }} aria-label={"Show photo " + (index + 1)}>{index + 1}</button>)}{car.video_url && <button type="button" className={isVideoOpen ? "media-video selected" : "media-video"} onClick={() => setVideoOpen(prev => ({...prev,[car.id]:!prev[car.id]}))}>{isVideoOpen ? "View photos" : "▶ Watch video"}</button>}</div>}
           <div className="car-info"><div className="car-year">{car.year} <span>·</span> {car.body_type ?? "Vehicle"}</div><h3>{title}</h3><div className="car-price">{money(car.price_kes)}</div>
             <div className="car-specs"><span><Gauge size={14}/>{car.mileage_km == null ? "Mileage on request" : `${car.mileage_km.toLocaleString("en-KE")} km`}</span><span><Fuel size={14}/>{car.fuel_type ?? "Fuel on request"}</span></div>
             <div className="car-location"><MapPin size={14}/>{car.location}, {car.county}</div>
