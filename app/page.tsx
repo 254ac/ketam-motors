@@ -90,6 +90,6 @@ export default function Home() {
 
     <section className="dealer-band" id="dealers"><div><div className="eyebrow">FOR SELECTED DEALERS</div><h2>Meet your next<br/>serious buyer.</h2><p>Join our dealer network and present your vehicles to buyers across Kenya.</p><a href="/dealer" target="_blank" rel="noreferrer" className="dealer-btn">Dealer sign in / register <ArrowRight size={17}/></a></div><div className="dealer-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><CarFront size={112} strokeWidth={1}/><span>TRUST MOVES US.</span></div></section>
 
-    <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><CarFront size={23}/></span><span><b>KETAM</b><small>MOTORS</small></span></a><p>Trust Moves Us.</p><small>© {new Date().getFullYear()} KETAM MOTORS</small></footer>
+    <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><CarFront size={23}/></span><span><b>KETAM</b><small>MOTORS</small></span></a><p>Trust Moves Us.</p><a className="admin-footer-link" href="/admin">Admin access</a><small>© {new Date().getFullYear()} KETAM MOTORS</small></footer>
   </main>;
 }
