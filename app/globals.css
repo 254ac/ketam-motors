@@ -167,3 +167,46 @@
 .admin-dealer-performance-grid span b{font:700 17px Manrope;color:var(--navy)}
 .admin-dealer-performance-grid span small{font-size:7px;letter-spacing:.08em;color:#89919b;margin-top:3px}
 @media(max-width:700px){.admin-dealer-performance-grid{grid-template-columns:1fr}.admin-dealer-performance{padding:15px}.admin-dealer-performance-grid article>div{gap:5px}.admin-dealer-performance-grid span b{font-size:15px}}
+
+
+/* Dealer commission statements */
+.dealer-statement-panel{background:#fff;border:1px solid var(--line);padding:20px;margin-bottom:20px}
+.dealer-statement-controls{display:flex;align-items:flex-end;justify-content:space-between;gap:18px;margin-bottom:18px}
+.dealer-statement-controls>div:first-child small{font-size:8px;font-weight:800;letter-spacing:.15em;color:var(--red)}
+.dealer-statement-controls h2{font:700 22px Manrope;margin:7px 0;color:var(--navy)}
+.dealer-statement-controls p{font-size:10px;line-height:1.6;color:#77818e;margin:0}
+.dealer-statement-actions{display:flex;gap:8px;align-items:center}
+.dealer-statement-actions select{height:42px;min-width:190px;max-width:100%;border:1px solid #dedfdf;background:#fff;padding:0 10px;color:var(--navy);font:11px 'DM Sans',sans-serif}
+.dealer-statement-actions button{height:42px;padding:0 14px;border:0;background:var(--navy);color:#fff;font-size:9px;font-weight:800;letter-spacing:.08em;white-space:nowrap;cursor:pointer}
+.dealer-statement-actions button:disabled{opacity:.45;cursor:not-allowed}
+.dealer-statement-print{border:1px solid #e9e7e2;padding:22px}
+.dealer-statement-brand{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:13px;border-bottom:2px solid var(--navy)}
+.dealer-statement-brand strong{font:800 18px Manrope;letter-spacing:.12em;color:var(--navy)}
+.dealer-statement-brand span{font-size:8px;font-weight:800;letter-spacing:.18em;color:var(--red)}
+.dealer-statement-title{display:flex;justify-content:space-between;align-items:flex-start;gap:15px;margin:22px 0}
+.dealer-statement-title small{font-size:8px;font-weight:800;letter-spacing:.16em;color:var(--red)}
+.dealer-statement-title h2{font:700 25px Manrope;color:var(--navy);margin:6px 0}
+.dealer-statement-title p,.dealer-statement-title>span{font-size:10px;color:#77818e;margin:0}
+.dealer-statement-totals{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:18px 0 24px}
+.dealer-statement-totals>div{background:#f7f6f3;padding:14px}
+.dealer-statement-totals small,.dealer-statement-totals b{display:block}
+.dealer-statement-totals small{font-size:7px;font-weight:800;letter-spacing:.12em;color:#7c8794}
+.dealer-statement-totals b{font:700 16px Manrope;color:var(--navy);margin-top:7px}
+.dealer-statement-subtitle{font:700 15px Manrope;color:var(--navy);margin:0 0 10px}
+.dealer-statement-table-wrap{overflow-x:auto}
+.dealer-statement-table{width:100%;border-collapse:collapse;text-align:left;font-size:9px}
+.dealer-statement-table th{background:#f1f0ec;color:#536071;font-size:8px;letter-spacing:.05em;padding:10px 8px;white-space:nowrap}
+.dealer-statement-table td{padding:11px 8px;border-bottom:1px solid #e9e7e2;color:#354153;vertical-align:top}
+.dealer-statement-footnote{margin-top:22px;padding-top:12px;border-top:1px solid #e9e7e2;color:#7b8591;font-size:9px;line-height:1.6}
+@media(max-width:700px){.dealer-statement-controls{align-items:stretch;flex-direction:column}.dealer-statement-actions{display:grid;grid-template-columns:1fr}.dealer-statement-actions select{width:100%;min-width:0}.dealer-statement-print{padding:14px}.dealer-statement-totals{gap:6px}.dealer-statement-totals>div{padding:9px}.dealer-statement-totals b{font-size:12px}.dealer-statement-title h2{font-size:20px}}
+@media print{
+ @page{size:A4 landscape;margin:14mm}
+ body{background:#fff!important}
+ body *{visibility:hidden!important}
+ .dealer-statement-print,.dealer-statement-print *{visibility:visible!important}
+ .dealer-statement-print{position:absolute!important;left:0!important;top:0!important;width:100%!important;border:0!important;padding:0!important;margin:0!important;color:#172033!important}
+ .dealer-statement-table-wrap{overflow:visible!important}
+ .dealer-statement-table{font-size:9pt!important}
+ .dealer-statement-table th,.dealer-statement-table td{padding:8px 6px!important}
+ .dealer-statement-totals>div{background:#f4f4f4!important;print-color-adjust:exact;-webkit-print-color-adjust:exact}
+}
