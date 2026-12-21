@@ -106,3 +106,14 @@
 .dealer-enquiries-head{margin-top:0}
 .dealer-enquiries-note{font-size:11px;line-height:1.65;color:#788292;margin:14px 0 0}
 @media(max-width:600px){.dealer-section-tabs{gap:5px;padding:4px}.dealer-section-tabs button{min-height:52px;gap:6px;font-size:10px}.dealer-section-tabs button svg{width:14px;height:14px}}
+
+
+/* Compact dealer menu for switching dashboard workspaces */
+.dealer-menu-wrap{position:relative;display:flex;justify-content:flex-end;margin:0 0 22px}
+.dealer-menu-trigger{display:inline-flex;align-items:center;gap:9px;min-height:43px;padding:0 15px;background:var(--navy);border:1px solid var(--navy);color:#fff;font-size:9px;font-weight:800;letter-spacing:.13em;cursor:pointer}
+.dealer-menu-dropdown{position:absolute;right:0;top:calc(100% + 8px);z-index:20;width:min(290px,100%);padding:7px;background:#fff;border:1px solid #e4e2dc;box-shadow:0 14px 35px #17203318}
+.dealer-menu-dropdown button{width:100%;display:flex;align-items:center;gap:11px;min-height:48px;padding:0 12px;border:0;background:#fff;color:#536071;text-align:left;font-size:11px;cursor:pointer}
+.dealer-menu-dropdown button+button{border-top:1px solid #efede8}
+.dealer-menu-dropdown button.active{background:#f5f4f0;color:var(--navy);font-weight:800}
+.dealer-menu-dropdown button span{flex:1}
+.dealer-menu-dropdown button small{display:inline-flex;align-items:center;justify-content:center;min-width:23px;height:23px;padding:0 6px;border-radius:20px;background:#eeece7;color:#697382;font-size:9px}
