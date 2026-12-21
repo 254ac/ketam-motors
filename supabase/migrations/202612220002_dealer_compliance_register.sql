@@ -12,10 +12,7 @@ create table if not exists public.compliance_checks (
   reviewer_notes text,
   created_by uuid references auth.users(id) on delete set null,
   created_at timestamptz not null default now(),
-  updated_at timestamptz not null default now(),
-  constraint compliance_vehicle_belongs_to_dealer check (vehicle_id is null or exists (
-    select 1 from public.vehicles v where v.id = vehicle_id and v.dealer_id = dealer_id
-  ))
+  updated_at timestamptz not null default now()
 );
 
 create index if not exists compliance_checks_dealer_idx
