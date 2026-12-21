@@ -2,7 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
-import { ArrowLeft, CarFront, CheckCircle2, Clock3, LogOut, Plus, ShieldCheck, UploadCloud } from "lucide-react";
+import { ArrowLeft, CarFront, CheckCircle2, Clock3, LogOut, Plus, ShieldCheck, UploadCloud, Phone } from "lucide-react";
 
 type Dealer = {
   id: string;
@@ -25,6 +25,19 @@ type Vehicle = {
   created_at: string;
 };
 
+type Enquiry = {
+  id: string;
+  vehicle_id: string | null;
+  buyer_name: string;
+  buyer_phone: string;
+  buyer_email: string | null;
+  message: string | null;
+  preferred_viewing_at: string | null;
+  status: "new" | "contacted" | "viewing_arranged" | "closed" | "spam";
+  created_at: string;
+  vehicles?: { make: string; model: string; year: number } | null;
+};
+
 const supabase = createClient();
 
 export default function DealerPortal() {
@@ -32,6 +45,7 @@ export default function DealerPortal() {
   const [user, setUser] = useState<{ id: string; email?: string } | null>(null);
   const [dealer, setDealer] = useState<Dealer | null>(null);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
+  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
   const [busy, setBusy] = useState(false);
   const [notice, setNotice] = useState("");
   const [error, setError] = useState("");
@@ -60,6 +74,7 @@ export default function DealerPortal() {
         setUser(null);
         setDealer(null);
         setVehicles([]);
+        setEnquiries([]);
       }
     });
     return () => listener.subscription.unsubscribe();
@@ -72,7 +87,19 @@ export default function DealerPortal() {
       setDealer(data as Dealer);
       const { data: listings, error: listingError } = await supabase.from("vehicles").select("id,make,model,year,price_kes,status,created_at").eq("dealer_id", data.id).order("created_at", { ascending: false });
       if (listingError) setError(listingError.message);
-      else setVehicles((listings ?? []) as Vehicle[]);
+      else {
+        setVehicles((listings ?? []) as Vehicle[]);
+        const vehicleIds = (listings ?? []).map((item: { id: string }) => item.id);
+        if (vehicleIds.length) {
+          const { data: requests, error: enquiryError } = await supabase
+            .from("enquiries")
+            .select("id,vehicle_id,buyer_name,buyer_phone,buyer_email,message,preferred_viewing_at,status,created_at,vehicles(make,model,year)")
+            .in("vehicle_id", vehicleIds)
+            .order("created_at", { ascending: false });
+          if (enquiryError) setError(enquiryError.message);
+          else setEnquiries((requests ?? []) as unknown as Enquiry[]);
+        } else setEnquiries([]);
+      }
     } else {
       setDealer(null);
     }
@@ -156,7 +183,15 @@ export default function DealerPortal() {
     finally { setBusy(false); }
   }
 
-  async function signOut() { await supabase.auth.signOut(); setDealer(null); setVehicles([]); setNotice(""); setError(""); }
+  async function updateEnquiry(id: string, status: Enquiry["status"]) {
+    setBusy(true); setError(""); setNotice("");
+    const { error: updateError } = await supabase.from("enquiries").update({ status }).eq("id", id);
+    if (updateError) setError(updateError.message);
+    else { setNotice("Buyer enquiry updated."); if (user) await loadDealer(user.id); }
+    setBusy(false);
+  }
+
+  async function signOut() { await supabase.auth.signOut(); setDealer(null); setVehicles([]); setEnquiries([]); setNotice(""); setError(""); }
 
   const field = (label: string, value: string, onChange: (value: string) => void, type = "text", required = true) => (
     <label className="dealer-field"><span>{label}</span><input type={type} value={value} onChange={e => onChange(e.target.value)} required={required} /></label>
@@ -220,6 +255,8 @@ export default function DealerPortal() {
               <div className="dealer-form-actions"><button type="button" className="dealer-cancel" onClick={() => setShowVehicleForm(false)}>Cancel</button><button className="dealer-submit" disabled={busy}>{busy ? "UPLOADING…" : "Submit vehicle for review"} <UploadCloud size={16}/></button></div>
             </form>}
             {vehicles.length === 0 ? <div className="dealer-empty"><CarFront size={28}/><p>No vehicle submissions yet.</p></div> : <div className="dealer-vehicle-list">{vehicles.map(v => <div className="dealer-vehicle-row" key={v.id}><div><b>{v.year} {v.make} {v.model}</b><small>KSh {Number(v.price_kes).toLocaleString("en-KE")}</small></div><span className={"listing-status " + v.status}>{v.status.replace("_"," ")}</span></div>)}</div>}
+            <div className="dealer-enquiries-head"><div><small>BUYER INTEREST</small><h3>Enquiries for your vehicles</h3></div><span>{enquiries.length} total</span></div>
+            {enquiries.length === 0 ? <div className="dealer-empty"><p>No buyer enquiries yet. New requests for your approved vehicles will appear here.</p></div> : <div className="dealer-enquiry-list">{enquiries.map(q => <article className="dealer-enquiry-card" key={q.id}><div className="dealer-enquiry-top"><div><small>RECEIVED {new Date(q.created_at).toLocaleString("en-KE")}</small><h4>{q.vehicles ? `${q.vehicles.year} ${q.vehicles.make} ${q.vehicles.model}` : "Your vehicle"}</h4></div><span className={"listing-status " + q.status}>{q.status.replace("_", " ")}</span></div><p className="dealer-buyer-name">{q.buyer_name}</p><div className="dealer-buyer-links"><a href={"tel:" + q.buyer_phone}><Phone size={14}/> {q.buyer_phone}</a>{q.buyer_email && <a href={"mailto:" + q.buyer_email}>{q.buyer_email}</a>}</div>{q.preferred_viewing_at && <p className="dealer-viewing-request">Requested viewing: {new Date(q.preferred_viewing_at).toLocaleString("en-KE")}</p>}{q.message && <p className="dealer-buyer-message">{q.message}</p>}<div className="dealer-enquiry-actions">{q.status === "new" && <button className="dealer-enquiry-action primary" disabled={busy} onClick={() => updateEnquiry(q.id, "contacted")}>Mark contacted</button>}{q.status !== "viewing_arranged" && q.status !== "closed" && q.status !== "spam" && <button className="dealer-enquiry-action" disabled={busy} onClick={() => updateEnquiry(q.id, "viewing_arranged")}>Viewing arranged</button>}{q.status !== "closed" && q.status !== "spam" && <button className="dealer-enquiry-action" disabled={busy} onClick={() => updateEnquiry(q.id, "closed")}>Close enquiry</button>}</div></article>)}</div>}
           </div>
         )}
         <div className="dealer-footnote">KETAM MOTORS · TRUST MOVES US · <a href="/">Return to marketplace</a></div>
