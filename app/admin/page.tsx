@@ -34,7 +34,8 @@ export default function AdminPage(){
   if(v.error)setError(v.error.message);else setVehicles((v.data??[]) as unknown as Vehicle[]);
   if(q.error)setError(q.error.message);else setEnquiries((q.data??[]) as unknown as Enquiry[]);
   if(r.error)setError(r.error.message);else setCarRequests((r.data??[]) as CarRequest[]);
-  if(c.error)setError(c.error.message);else setCommissions((c.data??[]) as Commission[]);\n  if(l.error)setError(l.error.message);else setReminderLogs((l.data??[]) as ReminderLog[]);
+  if(c.error)setError(c.error.message);else setCommissions((c.data??[]) as Commission[]);
+  if(l.error)setError(l.error.message);else setReminderLogs((l.data??[]) as ReminderLog[]);
  }
  async function signIn(e:React.FormEvent){e.preventDefault();setBusy(true);setError("");const{data,error}=await supabase.auth.signInWithPassword({email,password});if(error)setError(error.message);else if(data.user?.app_metadata?.role!=="admin"){await supabase.auth.signOut();setError("This account does not have administrator access.");}else{setAllowed(true);await loadAll()}setBusy(false)}
  async function updateDealer(id:string,status:"verified"|"rejected"|"suspended"){setBusy(true);setError("");const{error}=await supabase.from("dealers").update({verification_status:status}).eq("id",id);if(error)setError(error.message);else{setNotice("Dealer status updated.");await loadAll()}setBusy(false)}
