@@ -231,3 +231,28 @@
 .admin-score-facts{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:7px 16px;color:#788391;font-size:8px}
 .admin-score-note{font-size:9px;line-height:1.5;color:#89919b;margin:14px 0 0}
 @media(max-width:700px){.admin-score-panel{padding:15px}.admin-score-list article{grid-template-columns:minmax(0,1fr) 45px;gap:9px}.admin-score-name{grid-column:1}.admin-score-meter{grid-column:1;grid-row:2}.admin-score-list article>strong{grid-column:2;grid-row:1/3}.admin-score-facts{gap:6px 12px}}
+
+
+/* Private dealer compliance register */
+.admin-compliance-panel{background:#fff;border:1px solid var(--line);padding:22px;margin-bottom:20px}
+.admin-compliance-heading{display:flex;justify-content:space-between;gap:16px;margin-bottom:18px}
+.admin-compliance-heading small{font-size:8px;font-weight:800;letter-spacing:.15em;color:var(--red)}
+.admin-compliance-heading h2{font:700 22px Manrope;color:var(--navy);margin:7px 0}
+.admin-compliance-heading p{max-width:700px;font-size:10px;line-height:1.65;color:#77818e;margin:0}
+.admin-compliance-heading>span{font-size:8px;font-weight:800;letter-spacing:.12em;color:#77818e;white-space:nowrap}
+.admin-compliance-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:17px;background:#f7f6f3;margin-bottom:18px}
+.admin-compliance-form label{display:grid;gap:7px;font-size:9px;font-weight:800;color:#536071}
+.admin-compliance-form input,.admin-compliance-form select,.admin-compliance-form textarea{width:100%;min-width:0;border:1px solid #dedfdf;background:#fff;padding:10px;color:var(--navy);font:11px 'DM Sans',sans-serif}
+.admin-compliance-form input,.admin-compliance-form select{min-height:42px}
+.admin-compliance-form textarea{min-height:76px;resize:vertical}
+.admin-compliance-form .wide,.admin-compliance-form>button{grid-column:1/-1}
+.admin-compliance-form>button{min-height:44px;border:0;background:var(--navy);color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer}
+.admin-compliance-form>button:disabled{opacity:.55}
+.admin-compliance-list{display:grid;gap:9px}
+.admin-compliance-list>article{border:1px solid #e9e7e2;padding:14px}
+.admin-compliance-record{display:flex;justify-content:space-between;gap:12px}
+.admin-compliance-record small{font-size:8px;color:#89919b}
+.admin-compliance-record h3{font:700 13px Manrope;color:var(--navy);margin:5px 0}
+.admin-compliance-record p{font-size:10px;line-height:1.5;color:#77818e;margin:5px 0}
+.admin-compliance-list .admin-actions{margin-top:11px}
+@media(max-width:650px){.admin-compliance-panel{padding:14px}.admin-compliance-form{grid-template-columns:1fr;padding:13px}.admin-compliance-form .wide,.admin-compliance-form>button{grid-column:auto}.admin-compliance-heading{gap:8px}.admin-compliance-record{flex-direction:column}}
