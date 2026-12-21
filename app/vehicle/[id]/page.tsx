@@ -103,7 +103,7 @@ export default function VehiclePage() {
           <button className="vehicle-enquiry-button" disabled={sending}>{sending ? "SENDING…" : "Send enquiry"} <ArrowRight size={17}/></button>
         </form>
       </section>
-      <p className="vehicle-detail-note">Your details will be used by KETAM MOTORS and the relevant dealer to respond to this enquiry. We recommend an independent mechanical inspection and official vehicle-document checks before purchase.</p>
+      <p className="vehicle-detail-note">Your details are handled by KETAM MOTORS to respond to this enquiry and coordinate with the relevant dealer. They are not displayed publicly. We recommend an independent mechanical inspection and official vehicle-document checks before purchase.</p>
     </div>
   </main>;
 }
