@@ -151,3 +151,7 @@
 .admin-commission-form button{grid-column:1/-1;min-height:46px;border:0;background:var(--navy);color:#fff;font-size:9px;font-weight:800;letter-spacing:.1em;cursor:pointer}
 .admin-commission-form button:disabled{opacity:.6}
 @media(max-width:600px){.admin-commission-summary{grid-template-columns:1fr}.admin-commission-summary>div{padding:14px}.admin-commission-form{grid-template-columns:1fr;padding:17px 14px}.admin-commission-form>div:first-child,.admin-commission-form .wide,.admin-commission-form button{grid-column:auto}}
+
+.admin-payment-history{margin-top:12px;padding:11px 13px;background:#f7f6f3;border-left:2px solid #a85a60}
+.admin-payment-history small{font-size:8px;font-weight:800;letter-spacing:.13em;color:#8a6570}
+.admin-payment-history p{font-size:10px;color:#647080;margin:7px 0 0}
