@@ -15,9 +15,9 @@ const contact = "https://wa.me/254796710100?text=Hello%20KETAM%20MOTORS";
 function BrandMark({ size = 44 }: { size?: number }) {
   return <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
     <svg viewBox="0 0 48 48" width="72%" height="72%" fill="none" xmlns="http://www.w3.org/2000/svg">
-      <path d="M24 4.5 40 11v12.2c0 9.2-5.7 15.7-16 20.3C13.7 38.9 8 32.4 8 23.2V11L24 4.5Z" stroke="currentColor" strokeWidth="1.7"/>
-      <path d="M17 15v18m0-9 14-9M21 24l11 9" stroke="currentColor" strokeWidth="3.1" strokeLinecap="square" strokeLinejoin="miter"/>
-      <path d="M11 37.5h26" stroke="#C6283D" strokeWidth="3.2" strokeLinecap="square"/>
+      <path d="M24 3.5 42 10.8v13.1c0 10.2-6.5 17.2-18 21.1C12.5 41.1 6 34.1 6 23.9V10.8L24 3.5Z" stroke="currentColor" strokeWidth="2.2"/>
+      <path d="M16 14v21m0-10.5 17-11M22 25l12 10" stroke="currentColor" strokeWidth="3.8" strokeLinecap="square" strokeLinejoin="miter"/>
+      <path d="M9 39h30" stroke="#C6283D" strokeWidth="4" strokeLinecap="square"/>
     </svg>
   </span>;
 }
@@ -99,7 +99,7 @@ export default function Home() {
 
   return <main>
     <header className="header">
-      <a className="brand" href="#"><BrandMark /><span><b>KETAM</b><small>MOTORS</small></span></a>
+      <a className="brand" href="#"><BrandMark /><span className="brand-wordmark"><b>KETAM</b><small>MOTORS</small></span></a>
       <nav className={mobileOpen ? "nav nav-open" : "nav"}>
         <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a><a href="/request-car" onClick={() => setMobileOpen(false)}>Request a car</a><a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a><a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
         <a className="nav-cta" href={contact} target="_blank" rel="noreferrer">Private enquiry <ArrowRight size={16}/></a>
