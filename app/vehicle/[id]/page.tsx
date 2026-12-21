@@ -14,7 +14,6 @@ type Vehicle = {
 };
 
 const money = (n: number) => "KSh " + Number(n).toLocaleString("en-KE");
-const contact = "https://wa.me/254700000000?text=Hello%20KETAM%20MOTORS";
 
 export default function VehiclePage() {
   const params = useParams<{ id: string }>();
