@@ -26,6 +26,7 @@ export default function VehiclePage() {
   const [buyerEmail, setBuyerEmail] = useState("");
   const [buyerMessage, setBuyerMessage] = useState("");
   const [viewingAt, setViewingAt] = useState("");
+  const [inspectionRequested, setInspectionRequested] = useState(false);
   const [sending, setSending] = useState(false);
   const [enquiryError, setEnquiryError] = useState("");
   const [enquirySent, setEnquirySent] = useState(false);
@@ -57,9 +58,9 @@ export default function VehiclePage() {
     e.preventDefault(); setSending(true); setEnquiryError(""); setEnquirySent(false);
     try {
       const supabase = createClient();
-      const { error } = await supabase.from("enquiries").insert({ vehicle_id: car!.id, buyer_name: buyerName.trim(), buyer_phone: buyerPhone.trim(), buyer_email: buyerEmail.trim() || null, message: buyerMessage.trim() || null, preferred_viewing_at: viewingAt ? new Date(viewingAt).toISOString() : null });
+      const { error } = await supabase.from("enquiries").insert({ vehicle_id: car!.id, buyer_name: buyerName.trim(), buyer_phone: buyerPhone.trim(), buyer_email: buyerEmail.trim() || null, message: buyerMessage.trim() || null, preferred_viewing_at: viewingAt ? new Date(viewingAt).toISOString() : null, inspection_requested: inspectionRequested, inspection_status: inspectionRequested ? "requested" : "not_requested" });
       if (error) throw error;
-      setEnquirySent(true); setBuyerName(""); setBuyerPhone(""); setBuyerEmail(""); setBuyerMessage(""); setViewingAt("");
+      setEnquirySent(true); setBuyerName(""); setBuyerPhone(""); setBuyerEmail(""); setBuyerMessage(""); setViewingAt(""); setInspectionRequested(false);
     } catch (err) { setEnquiryError(err instanceof Error ? err.message : "We could not send your enquiry. Please try again."); }
     finally { setSending(false); }
   }
@@ -97,6 +98,7 @@ export default function VehiclePage() {
           <label>Phone number<input value={buyerPhone} onChange={e=>setBuyerPhone(e.target.value)} required type="tel" maxLength={30} placeholder="07xx xxx xxx"/></label>
           <label>Email address <span>(optional)</span><input value={buyerEmail} onChange={e=>setBuyerEmail(e.target.value)} type="email" maxLength={150} placeholder="you@example.com"/></label>
           <label>Preferred viewing date & time <span>(optional)</span><input value={viewingAt} onChange={e=>setViewingAt(e.target.value)} type="datetime-local" min={new Date().toISOString().slice(0,16)}/></label>
+          <label className="buyer-enquiry-wide buyer-inspection-choice"><input type="checkbox" checked={inspectionRequested} onChange={e=>setInspectionRequested(e.target.checked)}/> I would also like KETAM to coordinate an independent vehicle inspection.</label>
           <label className="buyer-enquiry-wide">Message <span>(optional)</span><textarea value={buyerMessage} onChange={e=>setBuyerMessage(e.target.value)} rows={3} maxLength={1000} placeholder="Ask a question or tell us when you would like to view the car."/></label>
           <button className="vehicle-enquiry-button" disabled={sending}>{sending ? "SENDING…" : "Send enquiry"} <ArrowRight size={17}/></button>
         </form>
