@@ -12,6 +12,16 @@ type Vehicle = {
 const money = (n: number) => "KSh " + Number(n).toLocaleString("en-KE");
 const contact = "https://wa.me/254796710100?text=Hello%20KETAM%20MOTORS";
 
+function BrandMark({ size = 44 }: { size?: number }) {
+  return <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
+    <svg viewBox="0 0 48 48" width="72%" height="72%" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <path d="M24 4.5 40 11v12.2c0 9.2-5.7 15.7-16 20.3C13.7 38.9 8 32.4 8 23.2V11L24 4.5Z" stroke="currentColor" strokeWidth="1.7"/>
+      <path d="M17 15v18m0-9 14-9M21 24l11 9" stroke="currentColor" strokeWidth="3.1" strokeLinecap="square" strokeLinejoin="miter"/>
+      <path d="M11 37.5h26" stroke="#C6283D" strokeWidth="3.2" strokeLinecap="square"/>
+    </svg>
+  </span>;
+}
+
 export default function Home() {
   const [cars, setCars] = useState<Vehicle[]>([]);
   const [loading, setLoading] = useState(true);
@@ -89,7 +99,7 @@ export default function Home() {
 
   return <main>
     <header className="header">
-      <a className="brand" href="#"><span className="brand-mark"><CarFront size={25}/></span><span><b>KETAM</b><small>MOTORS</small></span></a>
+      <a className="brand" href="#"><BrandMark /><span><b>KETAM</b><small>MOTORS</small></span></a>
       <nav className={mobileOpen ? "nav nav-open" : "nav"}>
         <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a><a href="/request-car" onClick={() => setMobileOpen(false)}>Request a car</a><a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a><a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
         <a className="nav-cta" href={contact} target="_blank" rel="noreferrer">Private enquiry <ArrowRight size={16}/></a>
@@ -148,6 +158,6 @@ export default function Home() {
 
     <section className="dealer-band" id="dealers"><div><div className="eyebrow">FOR SELECTED DEALERS</div><h2>Meet your next<br/>serious buyer.</h2><p>Join our dealer network and present your vehicles to buyers across Kenya.</p><a href="/dealer" target="_blank" rel="noreferrer" className="dealer-btn">Dealer sign in / register <ArrowRight size={17}/></a></div><div className="dealer-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><CarFront size={112} strokeWidth={1}/><span>TRUST MOVES US.</span></div></section>
 
-    <footer><a className="brand footer-brand" href="#"><span className="brand-mark"><CarFront size={23}/></span><span><b>KETAM</b><small>MOTORS</small></span></a><p>Trust Moves Us.</p><div className="footer-contact"><a href="tel:+254796710100">Call +254 796 710 100</a><a href={contact} target="_blank" rel="noreferrer">WhatsApp our team</a></div><a className="admin-footer-link" href="/admin">Admin access</a><small>© {new Date().getFullYear()} KETAM MOTORS</small></footer>
+    <footer><a className="brand footer-brand" href="#"><BrandMark size={40} /><span><b>KETAM</b><small>MOTORS</small></span></a><p>Trust Moves Us.</p><div className="footer-contact"><a href="tel:+254796710100">Call +254 796 710 100</a><a href={contact} target="_blank" rel="noreferrer">WhatsApp our team</a></div><a className="admin-footer-link" href="/admin">Admin access</a><small>© {new Date().getFullYear()} KETAM MOTORS</small></footer>
   </main>;
 }
