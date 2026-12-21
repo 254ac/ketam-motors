@@ -35,9 +35,8 @@ jobs:
       - name: Encrypt backup before storage
         shell: bash
         run: |
-          gpg --batch --yes --pinentry-mode loopback \
-            --symmetric --cipher-algo AES256 \
-            --passphrase "$KETAM_BACKUP_ENCRYPTION_PASSWORD" \
+          printf '%s' "$KETAM_BACKUP_ENCRYPTION_PASSWORD" | gpg --batch --yes --pinentry-mode loopback \
+            --passphrase-fd 0 --symmetric --cipher-algo AES256 \
             --output ketam-public.dump.gpg ketam-public.dump
           rm -f ketam-public.dump
           test -s ketam-public.dump.gpg
