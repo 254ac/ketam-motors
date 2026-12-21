@@ -55,8 +55,10 @@ export default function AdminPage(){
   const ref=window.prompt("Payment reference (optional):","");if(ref===null)return;
   const row=commissions.find(x=>x.id===id);if(!row)return;
   setBusy(true);setError("");
+  const payment=await supabase.from("commission_payments").insert({commission_id:id,amount_kes:amount,payment_method:method,payment_reference:ref||null});
+  if(payment.error){setError(payment.error.message);setBusy(false);return}
   const {error}=await supabase.from("commission_records").update({amount_paid_kes:row.amount_paid_kes+amount,payment_method:method,payment_reference:ref||null}).eq("id",id);
-  if(error)setError(error.message);else{setNotice("Commission payment recorded.");await loadAll()}setBusy(false);
+  if(error)setError("Payment was saved, but the balance update failed. Refresh and reconcile this payment: "+error.message);else{setNotice("Commission payment recorded.");await loadAll()}setBusy(false);
  }
  async function signOut(){await supabase.auth.signOut();setAllowed(false)}
  if(checking)return <main className="admin-page"><p>Checking administrator access…</p></main>;
