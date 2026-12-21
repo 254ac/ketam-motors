@@ -20,7 +20,8 @@ export default function AdminPage(){
   const [d,v,q,r]=await Promise.all([
    supabase.from("dealers").select("id,business_name,contact_name,phone,email,location,county,verification_status,created_at").order("created_at",{ascending:false}),
    supabase.from("vehicles").select("id,make,model,year,price_kes,location,county,status,created_at,dealers(business_name)").order("created_at",{ascending:false}),
-   supabase.from("enquiries").select("id,vehicle_id,buyer_name,buyer_phone,buyer_email,message,preferred_viewing_at,status,created_at,vehicles(make,model,year)").order("created_at",{ascending:false})
+   supabase.from("enquiries").select("id,vehicle_id,buyer_name,buyer_phone,buyer_email,message,preferred_viewing_at,status,created_at,vehicles(make,model,year)").order("created_at",{ascending:false}),
+   supabase.from("car_requests").select("*").order("created_at",{ascending:false})
   ]);
   if(d.error)setError(d.error.message);else setDealers((d.data??[]) as Dealer[]);
   if(v.error)setError(v.error.message);else setVehicles((v.data??[]) as unknown as Vehicle[]);
