@@ -129,3 +129,7 @@
 .vehicle-filter-panel>button:hover{background:var(--navy);border-color:var(--navy);color:#fff}
 @media(max-width:900px){.vehicle-filter-panel{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.vehicle-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:14px 11px}.vehicle-filter-panel label span{font-size:8px}.vehicle-filter-panel select,.vehicle-filter-panel input{height:42px;font-size:10px}.vehicle-filter-panel>button{width:100%;justify-content:center}}
+
+.sort-control{display:flex;align-items:center;gap:9px;font-size:9px;font-weight:800;letter-spacing:.08em;color:#687383}
+.sort-control select{height:36px;min-width:150px;padding:0 10px;border:1px solid #dedfdf;background:#fff;color:#182b3d;font:11px 'DM Sans',sans-serif}
+@media(max-width:600px){.results-line{align-items:flex-start;gap:12px;flex-direction:column}.sort-control{width:100%;justify-content:space-between}.sort-control select{flex:1}}
