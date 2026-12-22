@@ -130,7 +130,7 @@ export default function Home() {
       <div className="hero-content">
         <div className="hero-kicker"><span className="hero-kicker-dot"/> KENYA'S AUTOMOTIVE MARKETPLACE <span className="hero-kicker-line"/></div>
         <h1>The right car.<br/><em>The right move.</em></h1>
-        <p>Discover standout pre-owned vehicles from reviewed dealers. Find your next drive with more clarity, confidence and personal support.</p>
+        <p>Explore pre-owned vehicles from reviewed dealer partners. We coordinate enquiries and help you take the next step with confidence.</p>
         <div className="hero-actions">
           <a href="#cars" className="hero-btn">Explore available cars <ArrowRight size={18}/></a>
           <a href="/request-car" className="hero-secondary">Can't find it? Request a car <ArrowRight size={16}/></a>
@@ -139,8 +139,8 @@ export default function Home() {
       </div>
       <aside className="hero-showcase" aria-label="KETAM marketplace snapshot">
         <div className="hero-showcase-top"><span className="hero-showcase-mark"><BrandMark size={29}/></span><span>THE KETAM STANDARD</span></div>
-        <div className="hero-showcase-number">{cars.length.toString().padStart(2,"0")}</div>
-        <div className="hero-showcase-label">VEHICLES IN THE COLLECTION</div>
+        <div className="hero-showcase-number">{loading ? "—" : cars.length.toString().padStart(2,"0")}</div>
+        <div className="hero-showcase-label">ACTIVE VEHICLES LISTED</div>
         <div className="hero-showcase-rule"><span/></div>
         <div className="hero-showcase-bottom"><span>01</span><b>Discover with confidence.</b><ArrowRight size={16}/></div>
       </aside>
@@ -183,7 +183,7 @@ export default function Home() {
         <label><span>Max price (KSh)</span><input type="number" inputMode="numeric" min="0" placeholder="No maximum" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
         <button type="button" onClick={clearFilters}>Clear filters</button>
       </div>
-      <div className="results-line"><div>{loading ? "UPDATING COLLECTION" : `${filtered.length} ${filtered.length === 1 ? "VEHICLE" : "VEHICLES"} FOUND`} <span>Explore the current selection</span></div><label className="sort-control">SORT BY <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}><option value="newest">Recommended</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="year_new">Newest year</option><option value="year_old">Oldest year</option></select></label></div>
+      <div className="results-line"><div>{loading ? "LOADING VEHICLES…" : `${filtered.length} ${filtered.length === 1 ? "ACTIVE VEHICLE" : "ACTIVE VEHICLES"} FOUND`} <span>Matching your selected filters</span></div><label className="sort-control">SORT BY <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}><option value="newest">Featured & newest</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="year_new">Newest year</option><option value="year_old">Oldest year</option></select></label></div>
       {loadError ? <div className="empty"><ShieldCheck size={25}/><p>Our collection is temporarily unavailable. Please try again shortly.</p></div>
       : loading ? <div className="empty"><CarFront size={28}/><p>Preparing the collection…</p></div>
       : filtered.length === 0 ? <div className="empty"><CarFront size={28}/><p>{cars.length === 0 ? "Our first selected vehicles are being prepared. Check back soon." : "No matching vehicles. Try another search."}</p></div>
