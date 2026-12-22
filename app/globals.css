@@ -872,3 +872,10 @@ main .car-image-open svg{color:#FF9A70}
  .vehicle-detail-facts{grid-template-columns:1fr}
  .vehicle-detail-facts>div{grid-template-columns:82px 1fr;align-items:center}
 }
+
+
+.vehicle-price-actions{display:grid;gap:9px;justify-items:stretch;min-width:205px}
+.vehicle-price-actions>a{display:flex;align-items:center;justify-content:center;gap:10px;padding:12px 15px;border-radius:8px;background:#FF7139;color:#151B2B;font-size:10px;font-weight:900;transition:background .2s,transform .2s}
+.vehicle-price-actions>a:hover{background:#FF956B;transform:translateY(-2px)}
+.vehicle-gallery-main>img{object-fit:contain;background:#E4EAF4}
+@media(max-width:760px){.vehicle-price-actions{width:100%;min-width:0}.vehicle-price-actions>a{min-height:44px}}
