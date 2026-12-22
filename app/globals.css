@@ -355,3 +355,74 @@ main .admin-footer-link{font-size:9px;color:#8b95a4}
  main .dealer-art{width:240px;height:220px}
  main footer{padding:32px 22px}
 }
+
+
+/* Subtle homepage motion — restrained and accessibility-aware */
+@media (prefers-reduced-motion: no-preference) {
+  main .hero-shade {
+    animation: ketam-shade-in 1.1s ease-out both;
+  }
+  main .hero-content .eyebrow,
+  main .hero-content h1,
+  main .hero-content > p,
+  main .hero-content .hero-btn {
+    opacity: 0;
+    animation: ketam-rise-in .75s cubic-bezier(.2,.7,.25,1) forwards;
+  }
+  main .hero-content .eyebrow { animation-delay: .12s; }
+  main .hero-content h1 { animation-delay: .24s; }
+  main .hero-content > p { animation-delay: .38s; }
+  main .hero-content .hero-btn { animation-delay: .52s; }
+  main .hero-bottom {
+    animation: ketam-fade-in .8s ease-out .65s both;
+  }
+  main .section-heading,
+  main .searchbar,
+  main .vehicle-filter-panel {
+    animation: ketam-rise-in .65s ease-out both;
+  }
+  main .car-card {
+    animation: ketam-rise-in .55s ease-out both;
+  }
+  main .car-card:nth-child(2) { animation-delay: .07s; }
+  main .car-card:nth-child(3) { animation-delay: .14s; }
+  main .car-card:nth-child(3n + 1) { animation-delay: .02s; }
+  main .hero-btn svg,
+  main .dealer-btn svg,
+  main .car-action svg {
+    transition: transform .22s ease;
+  }
+  main .hero-btn:hover svg,
+  main .dealer-btn:hover svg,
+  main .car-action:hover svg {
+    transform: translateX(4px);
+  }
+}
+@keyframes ketam-rise-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes ketam-fade-in {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+@keyframes ketam-shade-in {
+  from { opacity: .72; }
+  to { opacity: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+  main .hero-shade,
+  main .hero-content .eyebrow,
+  main .hero-content h1,
+  main .hero-content > p,
+  main .hero-content .hero-btn,
+  main .hero-bottom,
+  main .section-heading,
+  main .searchbar,
+  main .vehicle-filter-panel,
+  main .car-card {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
