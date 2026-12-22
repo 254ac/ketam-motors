@@ -548,3 +548,144 @@ main .menu-btn { border-radius: 6px; }
     background: linear-gradient(90deg, rgba(8,28,105,.94), rgba(13,47,168,.76) 70%, rgba(13,47,168,.42));
   }
 }
+
+
+/* KETAM MOTORS — homepage experience refresh */
+main .header{position:sticky;top:0;height:82px;padding-inline:clamp(22px,7vw,112px);background:#123CCB;z-index:30;border:0;box-shadow:0 8px 28px rgba(10,35,120,.16)}
+main .brand-mark{width:49px!important;height:49px!important;border-radius:11px;background:#0D2FA8;border:1px solid rgba(255,255,255,.2);border-bottom:4px solid #FF7139}
+main .brand-wordmark b{font:800 23px/1 'Sora',sans-serif;letter-spacing:.055em}
+main .brand-wordmark small{font:700 9px/1 'Inter',sans-serif;letter-spacing:.42em;margin-top:6px}
+main .nav{gap:clamp(16px,2.2vw,34px);font-weight:600}
+main .nav a{color:#fff;transition:color .2s ease}
+main .nav a:hover{color:#FFB08F}
+main .nav-cta{background:#FF7139;border:1px solid #FF7139;border-radius:8px;color:#151B2B!important;padding:13px 17px;font-weight:800}
+main .nav-cta:hover{background:#FF9A70;border-color:#FF9A70;color:#151B2B!important}
+main .hero{min-height:min(760px,calc(100svh - 82px));background-image:url('https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2400&q=90');background-position:center 57%;display:flex;align-items:center;overflow:hidden}
+main .hero-shade{background:linear-gradient(90deg,rgba(7,24,91,.97) 0%,rgba(13,47,168,.91) 39%,rgba(18,60,203,.58) 68%,rgba(18,60,203,.16) 100%),linear-gradient(0deg,rgba(8,28,105,.4),transparent 50%)}
+main .hero-content{width:min(100%,1120px);max-width:1120px;padding:clamp(76px,10vw,142px) clamp(25px,10vw,150px);z-index:2}
+main .hero-kicker{display:flex;align-items:center;gap:12px;color:#DCE6FF;font-size:10px;font-weight:800;letter-spacing:.2em}
+main .hero-kicker-dot{width:8px;height:8px;border-radius:50%;background:#FF7139;box-shadow:0 0 0 5px rgba(255,113,57,.17)}
+main .hero-kicker-line{height:1px;width:42px;background:#FF7139;margin-left:3px}
+main .hero h1{font:800 clamp(54px,8.2vw,106px)/.99 'Sora',sans-serif;letter-spacing:-.075em;margin:32px 0 22px;max-width:820px;color:#fff}
+main .hero h1 em{color:#FF895B}
+main .hero-content>p{max-width:490px;font-size:clamp(14px,1.3vw,17px);line-height:1.85;color:#E7EDFF}
+main .hero-actions{display:flex;align-items:center;gap:24px;flex-wrap:wrap;margin-top:31px}
+main .hero-btn{margin:0;min-height:58px;padding:0 23px;border-radius:8px;background:#FF7139;color:#151B2B;font-size:12px;font-weight:800;box-shadow:0 12px 32px rgba(255,113,57,.28)}
+main .hero-btn:hover{background:#FF956B;transform:translateY(-3px)}
+main .hero-secondary{display:inline-flex;align-items:center;gap:9px;color:#fff;font-size:12px;font-weight:700;border-bottom:1px solid rgba(255,255,255,.5);padding:12px 0;transition:gap .2s,color .2s}
+main .hero-secondary:hover{gap:15px;color:#FFB08F}
+main .hero-proof{display:flex;gap:24px;flex-wrap:wrap;margin-top:39px;color:#E7EDFF;font-size:10px;font-weight:600}
+main .hero-proof span{display:flex;align-items:center;gap:8px}
+main .hero-proof svg{color:#FF895B}
+main .hero-side-note{position:absolute;right:clamp(22px,5vw,76px);top:50%;z-index:2;display:flex;align-items:center;gap:12px;writing-mode:vertical-rl;color:#fff;font-size:9px;font-weight:700;letter-spacing:.18em}
+main .hero-side-note i{height:48px;width:1px;background:#FF7139}
+main .hero-bottom{padding:20px clamp(25px,10vw,150px);background:rgba(7,24,91,.34);border-top:1px solid rgba(255,255,255,.22);font-size:9px}
+main .trust-ribbon{display:grid;grid-template-columns:repeat(3,1fr);padding:27px clamp(24px,10vw,150px);background:#fff;border-bottom:1px solid #E7EBF3;gap:20px}
+main .trust-ribbon>div{display:flex;align-items:center;gap:13px;min-width:0}
+main .trust-icon{width:43px;height:43px;display:grid;place-items:center;flex:none;border-radius:12px;background:#EEF2FF;color:#123CCB}
+main .trust-ribbon p{margin:0;display:grid;gap:5px}
+main .trust-ribbon b{font:700 12px 'Sora',sans-serif;color:#151B2B}
+main .trust-ribbon small{font-size:10px;color:#788397}
+main .collection{padding:clamp(68px,8vw,108px) clamp(22px,8vw,120px);background:#F1F4FA}
+main .collection-intro{max-width:1180px;margin:0 auto 24px}
+main .section-heading{margin-bottom:25px}
+main .section-heading h2{font:800 clamp(34px,4.3vw,54px)/1.08 'Sora',sans-serif;letter-spacing:-.065em;margin-top:13px;color:#151B2B}
+main .heading-period{color:#FF7139}
+main .section-lead{font-size:13px;line-height:1.7;color:#687386;margin:13px 0 0;max-width:520px}
+main .collection-note{display:flex;align-items:center;gap:9px;border:1px solid #DDE4F0;border-radius:30px;background:#fff;padding:11px 15px;font-size:10px}
+main .live-dot{width:7px;height:7px;border-radius:50%;background:#FF7139;box-shadow:0 0 0 4px rgba(255,113,57,.12)}
+main .collection-search{display:flex;align-items:center;gap:20px}
+main .searchbar{flex:1;height:66px;border-radius:11px;padding-inline:22px;box-shadow:0 12px 30px rgba(21,27,43,.055)}
+main .searchbar>svg{color:#123CCB}
+main .searchbar input{font-size:13px}
+main .search-request-link{display:grid;gap:5px;color:#778397;font-size:10px;white-space:nowrap}
+main .search-request-link b{display:flex;align-items:center;gap:7px;color:#123CCB;font-size:11px}
+main .vehicle-filter-panel{border-radius:12px;padding:20px;margin-top:14px;box-shadow:0 12px 30px rgba(21,27,43,.035)}
+main .vehicle-filter-panel>button{border-radius:7px;background:#123CCB;color:#fff}
+main .results-line{margin:32px 0 18px;color:#151B2B}
+main .results-line>div{font-size:11px;letter-spacing:.1em}
+main .results-line span{font-size:10px;color:#8791A2}
+main .sort-control{font-size:9px;font-weight:800}
+main .sort-control select{border-radius:7px;padding:10px 12px}
+main .car-grid{gap:22px}
+main .car-card{border-radius:13px;box-shadow:0 10px 30px rgba(21,27,43,.055);overflow:hidden}
+main .car-photo{height:clamp(190px,19vw,255px)}
+main .car-tag{top:13px;left:13px;padding:8px 11px;background:#FF7139;color:#151B2B;font-size:8px;font-weight:800;letter-spacing:.08em}
+main .car-info{padding:21px}
+main .car-info h3{font-size:19px;letter-spacing:-.035em}
+main .car-price{font-size:21px;color:#123CCB}
+main .car-action{display:flex;justify-content:space-between;align-items:center;background:#F2F5FF;border-radius:7px;padding:13px 14px;color:#123CCB;font-size:11px;font-weight:800;transition:background .2s,color .2s}
+main .car-action:hover{background:#123CCB;color:#fff}
+main .car-action:hover svg{color:#FF7139}
+main .approach{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(42px,8vw,120px);padding:clamp(70px,9vw,120px) clamp(24px,10vw,150px);background:#fff}
+main .approach-visual{position:relative;min-height:490px}
+main .approach-visual-image{position:absolute;inset:0 35px 28px 0;border-radius:16px;background:url('https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=1200&q=85') center/cover;box-shadow:0 24px 60px rgba(21,27,43,.15)}
+main .approach-visual:after{content:"";position:absolute;inset:0 35px 28px 0;border-radius:16px;background:linear-gradient(145deg,rgba(18,60,203,.08),rgba(13,47,168,.35))}
+main .approach-stamp{position:absolute;right:0;bottom:0;width:142px;height:142px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;background:#FF7139;color:#151B2B;box-shadow:0 14px 32px rgba(255,113,57,.24);text-align:center}
+main .approach-stamp b{font:800 13px/1.25 'Sora',sans-serif;letter-spacing:.06em}
+main .approach-image-caption{position:absolute;left:20px;bottom:48px;color:#fff;font-size:10px;font-weight:700;letter-spacing:.06em;z-index:1}
+main .approach-copy h2{font:800 clamp(34px,4vw,52px)/1.08 'Sora',sans-serif;letter-spacing:-.065em;margin:16px 0;color:#151B2B}
+main .approach-copy h2 span{color:#123CCB}
+main .approach-copy>p{font-size:14px;line-height:1.9;color:#687386;max-width:500px}
+main .approach-copy .text-link{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:800;color:#E95D2B;margin-top:12px}
+main .approach-points{display:grid;gap:0;margin-top:29px;border-top:1px solid #E7EBF3}
+main .approach-points>div{display:flex;align-items:center;gap:17px;padding:16px 0;border-bottom:1px solid #E7EBF3}
+main .approach-points span{font:700 12px 'Space Grotesk',sans-serif;color:#FF7139}
+main .approach-points b{font:700 12px 'Sora',sans-serif;color:#151B2B}
+main .request-strip{display:flex;align-items:center;justify-content:space-between;gap:30px;padding:54px clamp(24px,10vw,150px);background:#EEF2FF;border-top:1px solid #DCE4FF;border-bottom:1px solid #DCE4FF}
+main .request-strip-kicker{font-size:9px;font-weight:800;letter-spacing:.18em;color:#E95D2B}
+main .request-strip h2{font:800 clamp(25px,3vw,37px)/1.15 'Sora',sans-serif;color:#151B2B;margin:10px 0}
+main .request-strip p{font-size:12px;line-height:1.7;color:#687386;margin:0;max-width:550px}
+main .request-strip>a{display:inline-flex;align-items:center;gap:20px;white-space:nowrap;padding:17px 20px;border-radius:8px;background:#123CCB;color:#fff;font-size:11px;font-weight:800;box-shadow:0 10px 24px rgba(18,60,203,.16);transition:transform .2s,background .2s}
+main .request-strip>a:hover{background:#0D2FA8;transform:translateY(-2px)}
+main .dealer-band{padding:clamp(66px,8vw,100px) clamp(24px,10vw,150px);background:linear-gradient(115deg,#123CCB,#0D2FA8 70%,#092477)}
+main .dealer-band h2{font:800 clamp(40px,5vw,62px)/1.04 'Sora',sans-serif;letter-spacing:-.06em}
+main .dealer-band p{max-width:430px}
+main .dealer-btn{border-radius:8px;background:#FF7139;color:#151B2B;font-weight:800}
+main footer{padding:45px clamp(24px,8vw,120px);background:#0D2FA8;border-top:4px solid #FF7139}
+main footer .brand-wordmark b,main footer .brand b{color:#fff}
+main footer .brand-wordmark small,main footer .brand small{color:#FF9A70}
+main footer p{color:#FF9A70}
+@media(max-width:850px){
+ main .trust-ribbon{padding-inline:25px}
+ main .approach{gap:38px}
+ main .approach-visual{min-height:390px}
+}
+@media(max-width:650px){
+ main .header{height:72px;padding-inline:17px}
+ main .brand-mark{width:43px!important;height:43px!important}
+ main .brand-wordmark b{font-size:20px}
+ main .menu-btn{display:block;color:#fff}
+ main .nav{position:absolute;top:72px;left:0;right:0;display:none;align-items:stretch;gap:0;padding:10px 18px 18px;background:#123CCB;box-shadow:0 15px 22px rgba(10,35,120,.18)}
+ main .nav.nav-open{display:flex;flex-direction:column}
+ main .nav a{padding:14px 8px;border-bottom:1px solid rgba(255,255,255,.14)}
+ main .nav .nav-cta{margin-top:10px;justify-content:space-between;padding:14px}
+ main .hero{min-height:650px;background-position:58% center}
+ main .hero-shade{background:linear-gradient(90deg,rgba(7,24,91,.96),rgba(13,47,168,.82) 72%,rgba(13,47,168,.55))}
+ main .hero-content{padding:72px 24px 96px}
+ main .hero h1{font-size:clamp(49px,13vw,68px);margin:25px 0 18px}
+ main .hero-kicker{font-size:8px;letter-spacing:.13em}
+ main .hero-kicker-line{width:20px}
+ main .hero-actions{align-items:flex-start;flex-direction:column;gap:10px}
+ main .hero-proof{gap:12px;margin-top:25px;flex-direction:column}
+ main .hero-side-note{display:none}
+ main .hero-bottom{padding:16px 23px;font-size:8px;letter-spacing:.12em}
+ main .trust-ribbon{grid-template-columns:1fr;gap:15px;padding:22px 24px}
+ main .trust-ribbon>div{gap:12px}
+ main .trust-icon{width:39px;height:39px}
+ main .collection-search{align-items:stretch;flex-direction:column;gap:12px}
+ main .searchbar{min-height:60px}
+ main .search-request-link{white-space:normal}
+ main .section-heading{align-items:flex-start;flex-direction:column}
+ main .collection-note{font-size:9px}
+ main .vehicle-filter-panel{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .approach{grid-template-columns:1fr;gap:40px;padding:65px 24px}
+ main .approach-visual{min-height:320px}
+ main .approach-visual-image,main .approach-visual:after{inset:0 25px 22px 0}
+ main .approach-stamp{width:112px;height:112px}
+ main .approach-stamp b{font-size:11px}
+ main .request-strip{align-items:flex-start;flex-direction:column;padding:42px 24px;gap:20px}
+ main .request-strip>a{width:100%;justify-content:space-between}
+ main .dealer-band{padding:62px 24px}
+ main footer{padding:35px 23px}
+}
