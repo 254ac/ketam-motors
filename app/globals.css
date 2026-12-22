@@ -689,3 +689,66 @@ main footer p{color:#FF9A70}
  main .dealer-band{padding:62px 24px}
  main footer{padding:35px 23px}
 }
+
+
+/* Vehicle discovery and card refinement */
+main .quick-browse{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:18px}
+main .quick-browse>span{font-size:9px;font-weight:800;letter-spacing:.15em;color:#8993a2;margin-right:5px}
+main .quick-chip{border:1px solid #DCE3F0;background:#fff;border-radius:30px;padding:9px 14px;color:#526078;font-size:10px;font-weight:700;cursor:pointer;transition:all .18s ease}
+main .quick-chip:hover{border-color:#123CCB;color:#123CCB;transform:translateY(-1px)}
+main .quick-chip.active{background:#123CCB;border-color:#123CCB;color:#fff;box-shadow:0 5px 14px rgba(18,60,203,.15)}
+main .car-card{display:flex;flex-direction:column;min-width:0;transition:transform .24s ease,box-shadow .24s ease,border-color .24s ease}
+main .car-card:hover{transform:translateY(-5px);border-color:#C8D3F8;box-shadow:0 22px 48px rgba(18,60,203,.13)}
+main .car-photo{height:auto;aspect-ratio:16/10;overflow:hidden;background:#E4E9F2}
+main .car-photo img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+main .car-card:hover .car-photo img{transform:scale(1.045)}
+main .car-photo video{width:100%;height:100%;object-fit:cover}
+main .car-tag{display:inline-flex;align-items:center;gap:6px;box-shadow:0 4px 12px rgba(21,27,43,.12)}
+main .car-view-row{display:flex;align-items:center;justify-content:space-between;padding:10px 19px;background:#F8F9FC;border-bottom:1px solid #EDF0F5}
+main .car-view-button{display:inline-flex;align-items:center;gap:7px;color:#123CCB;font-size:10px;font-weight:800}
+main .car-view-row>span{font-size:9px;color:#8A94A5}
+main .car-media-controls{display:flex;align-items:center;gap:6px;padding:9px 19px 0}
+main .media-thumb{width:25px;height:25px;border:1px solid #DCE3F0;border-radius:5px;background:#fff;color:#66738A;font-size:9px;cursor:pointer}
+main .media-thumb.selected{background:#123CCB;color:#fff;border-color:#123CCB}
+main .media-video{border:0;background:#FFF0EA;color:#D9572B;border-radius:5px;padding:6px 9px;font-size:9px;font-weight:800;cursor:pointer}
+main .media-video.selected{background:#123CCB;color:#fff}
+main .car-info{display:flex;flex:1;flex-direction:column}
+main .car-info h3{line-height:1.3;min-height:25px}
+main .car-price{margin-top:3px;font-size:clamp(19px,1.8vw,23px);letter-spacing:-.035em}
+main .car-specs{gap:12px;flex-wrap:wrap;margin-top:3px;padding:14px 0}
+main .car-specs span{font-size:10px}
+main .car-location{margin-top:auto;padding:13px 0 0}
+main .car-action{margin-top:17px}
+main .car-no-photo{background:linear-gradient(145deg,#E9EDF5,#DCE4F1)}
+main .car-no-photo svg{color:#123CCB}
+main .car-no-photo span{color:#66738A}
+main .empty{border:1px dashed #C9D3E4;border-radius:13px;background:rgba(255,255,255,.65);padding:60px 20px}
+main .empty svg{color:#123CCB}
+main .empty p{font-size:12px;line-height:1.7}
+main .vehicle-filter-panel label span{font-weight:700;color:#657187}
+main .vehicle-filter-panel select,main .vehicle-filter-panel input{border-radius:7px}
+main .vehicle-filter-panel select:focus,main .vehicle-filter-panel input:focus{border-color:#123CCB;box-shadow:0 0 0 3px rgba(18,60,203,.08)}
+main .sort-control select{background:#fff;border:1px solid #DCE3F0;color:#26334B}
+main .sort-control select:focus{outline:2px solid rgba(18,60,203,.2)}
+main .footer-contact a{transition:color .2s}
+main .footer-contact a:hover{color:#fff}
+main a:focus-visible,main button:focus-visible,main input:focus-visible,main select:focus-visible{outline:3px solid #FF9A70;outline-offset:3px}
+@media(max-width:900px){
+ main .car-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ main .car-info{padding:17px}
+ main .car-specs{gap:9px}
+}
+@media(max-width:650px){
+ main .quick-browse{gap:7px;margin:14px 0 2px}
+ main .quick-browse>span{width:100%;margin-bottom:2px}
+ main .quick-chip{padding:8px 11px;font-size:9px}
+ main .car-grid{grid-template-columns:1fr;gap:17px}
+ main .car-photo{aspect-ratio:16/10}
+ main .car-info{padding:18px}
+ main .car-info h3{font-size:18px}
+ main .car-view-row{padding-inline:18px}
+ main .car-media-controls{padding-inline:18px}
+ main .results-line{align-items:flex-start;gap:12px}
+ main .sort-control{display:flex;align-items:center;gap:6px}
+ main .sort-control select{max-width:145px}
+}
