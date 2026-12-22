@@ -1104,3 +1104,28 @@ main .hero-proof{color:#F4F4F4}
  .admin-overview-foot b{display:block;margin-bottom:4px}
 }
 @media(prefers-reduced-motion:reduce){.admin-queue-grid button{transition:none}}
+
+
+/* Admin mobile fit: contain navigation and keep actions compact */
+.admin-wrap,.admin-wrap *{box-sizing:border-box}
+.admin-wrap{width:100%;min-width:0;overflow-x:clip}
+.admin-toolbar{width:100%;min-width:0;max-width:100%}
+.admin-tabs{min-width:0}
+.admin-toolbar-actions{flex:0 0 auto;min-width:0}
+.admin-refresh,.admin-logout{flex:0 0 auto;width:auto;max-width:max-content;white-space:nowrap}
+.admin-logout{display:inline-flex;align-items:center;justify-content:center;gap:7px}
+@media(max-width:650px){
+ .admin-wrap{width:100%;max-width:100%;padding-left:12px;padding-right:12px;overflow-x:clip}
+ .admin-toolbar{display:flex;flex-direction:column;align-items:stretch;gap:7px;width:100%;padding:7px}
+ .admin-tabs{width:100%;max-width:100%;flex:0 1 auto;min-width:0;overflow-x:auto;overflow-y:hidden;flex-wrap:nowrap;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+ .admin-tabs::-webkit-scrollbar{display:none}
+ .admin-tabs button{flex:0 0 auto;width:auto;min-width:max-content}
+ .admin-toolbar-actions{display:flex;justify-content:flex-end;align-self:flex-end;width:auto;max-width:100%;gap:7px;padding:2px 0 0}
+ .admin-refresh,.admin-logout{width:auto!important;min-width:0;max-width:none;min-height:36px;padding:0 10px;font-size:9px;flex:0 0 auto}
+ .admin-logout svg{width:14px;height:14px;flex:0 0 auto}
+ .admin-overview,.admin-overview-head,.admin-metric-grid,.admin-work-queue,.admin-queue-grid{min-width:0;max-width:100%}
+ .admin-metric-grid article{min-width:0;overflow-wrap:anywhere}
+ .admin-queue-grid button{min-width:0;grid-template-columns:36px minmax(0,1fr) 14px;gap:8px;padding:11px}
+ .admin-queue-grid button>span:nth-child(2){min-width:0;overflow-wrap:anywhere}
+ .admin-wrap section,.admin-wrap article,.admin-wrap form,.admin-wrap table{max-width:100%}
+}
