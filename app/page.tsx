@@ -118,6 +118,13 @@ export default function Home() {
         </div>
         <div className="hero-proof"><span><BadgeCheck size={16}/> Reviewed dealer partners</span><span><ShieldCheck size={16}/> Buyer-first support</span></div>
       </div>
+      <aside className="hero-showcase" aria-label="KETAM marketplace snapshot">
+        <div className="hero-showcase-top"><span className="hero-showcase-mark"><BrandMark size={29}/></span><span>THE KETAM STANDARD</span></div>
+        <div className="hero-showcase-number">{cars.length.toString().padStart(2,"0")}</div>
+        <div className="hero-showcase-label">VEHICLES IN THE COLLECTION</div>
+        <div className="hero-showcase-rule"><span/></div>
+        <div className="hero-showcase-bottom"><span>01</span><b>Discover with confidence.</b><ArrowRight size={16}/></div>
+      </aside>
       <div className="hero-side-note"><span>01 / DISCOVER</span><i/> <span>TRUST MOVES US</span></div>
       <div className="hero-bottom"><span>YOUR NEXT CHAPTER STARTS HERE.</span><span>MOMBASA · KENYA</span></div>
     </section>
