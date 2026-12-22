@@ -1273,3 +1273,13 @@ main .hero-proof{color:#F4F4F4}
 @keyframes ketam-ring{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.2);opacity:0}}
 @keyframes ketam-track-run{0%{transform:translateX(-115%)}100%{transform:translateX(340%)}}
 @media(prefers-reduced-motion:reduce){.ketam-loading-mark,.ketam-loading-mark:before,.ketam-loading-track i{animation:none!important}.ketam-loading-track i{width:100%;opacity:.75}}
+
+
+/* Interlocking KETAM loading gears */
+.ketam-gears{width:126px;height:112px;position:relative;margin:0 auto 19px;filter:drop-shadow(0 14px 22px rgba(0,0,0,.42))}
+.ketam-gear{position:absolute;display:block;overflow:visible;transform-origin:50% 50%}
+.ketam-gear-large{width:88px;height:88px;left:0;top:0;animation:ketam-gear-clockwise 8s linear infinite}
+.ketam-gear-small{width:58px;height:58px;right:0;bottom:0;animation:ketam-gear-counter 5.2s linear infinite}
+@keyframes ketam-gear-clockwise{to{transform:rotate(360deg)}}
+@keyframes ketam-gear-counter{to{transform:rotate(-360deg)}}
+@media(prefers-reduced-motion:reduce){.ketam-gear-large,.ketam-gear-small{animation:none!important}}
