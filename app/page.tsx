@@ -29,6 +29,7 @@ function BrandMark({ size = 44 }: { size?: number }) {
 
 export default function Home() {
   const [cars, setCars] = useState<Vehicle[]>([]);
+  const [popularity, setPopularity] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [query, setQuery] = useState("");
@@ -57,6 +58,14 @@ export default function Home() {
           .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false });
         if (error) throw error;
         if (active) setCars((data ?? []) as Vehicle[]);
+        try {
+          const { data: interestData } = await supabase.rpc("popular_vehicle_enquiry_counts");
+          if (active && interestData) {
+            setPopularity(Object.fromEntries(interestData.map((row: { vehicle_id: string; enquiry_count: number | string }) => [row.vehicle_id, Number(row.enquiry_count)])));
+          }
+        } catch {
+          // Popular Choices stays hidden if the aggregate interest signal is unavailable.
+        }
       } catch {
         if (active) setLoadError(true);
       } finally {
@@ -100,6 +109,7 @@ export default function Home() {
   const featuredCars = cars.filter(car => car.featured).slice(0, 6);
   const latestCars = [...cars].sort((a,b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 6);
   const valueCars = [...cars].sort((a,b) => a.price_kes - b.price_kes).slice(0, 6);
+  const popularCars = [...cars].filter(car => (popularity[car.id] ?? 0) > 0).sort((a,b) => (popularity[b.id] ?? 0) - (popularity[a.id] ?? 0) || new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 6);
 
   const clearFilters = () => {
     setQuery(""); setMake("All"); setModel("All"); setCounty("All"); setType("All");
@@ -148,6 +158,7 @@ export default function Home() {
     <section className="home-shelves section" aria-label="Curated vehicle categories">
       {featuredCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">HANDPICKED BY KETAM</span><h2>Featured cars<span className="heading-period">.</span></h2><p>Standout vehicles selected by our team.</p></div><a href="#cars">Explore all <ArrowRight size={15}/></a></div><div className="shelf-grid">{featuredCars.map(car=><ShelfCard key={"featured-"+car.id} car={car} label="FEATURED"/>)}</div></div>}
       {latestCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">JUST ADDED</span><h2>Latest arrivals<span className="heading-period">.</span></h2><p>Fresh listings from our dealer partners.</p></div><a href="#cars">Explore all <ArrowRight size={15}/></a></div><div className="shelf-grid">{latestCars.map(car=><ShelfCard key={"latest-"+car.id} car={car} label="NEW ARRIVAL"/>)}</div></div>}
+      {popularCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">BUYER INTEREST</span><h2>Popular choices<span className="heading-period">.</span></h2><p>Vehicles receiving the most genuine buyer enquiries.</p></div><a href="#cars">Explore all <ArrowRight size={15}/></a></div><div className="shelf-grid">{popularCars.map(car=><ShelfCard key={"popular-"+car.id} car={car} label="HIGH INTEREST"/>)}</div></div>}
       {valueCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">SMART VALUE</span><h2>Value picks<span className="heading-period">.</span></h2><p>Explore the lower-priced vehicles in our current collection.</p></div><a href="#cars">Compare prices <ArrowRight size={15}/></a></div><div className="shelf-grid">{valueCars.map(car=><ShelfCard key={"value-"+car.id} car={car} label="VALUE PICK"/>)}</div></div>}
     </section>
     <section className="collection section" id="cars">
