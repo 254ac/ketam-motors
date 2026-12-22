@@ -7,10 +7,15 @@ import { createClient } from "@/lib/supabase/client";
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
   price_kes: number; mileage_km: number | null; fuel_type: string | null; transmission: string | null;
-  body_type: string | null; location: string; county: string; image_urls: string[] | null; video_url: string | null;
+  body_type: string | null; location: string; county: string; image_urls: string[] | null; video_url: string | null; featured?: boolean; created_at: string;
 };
 const money = (n: number) => "KSh " + Number(n).toLocaleString("en-KE");
 const contact = "https://wa.me/254796710100?text=Hello%20KETAM%20MOTORS";
+
+function ShelfCard({ car, label }: { car: Vehicle; label: string }) {
+  const title = car.make + " " + car.model + (car.trim ? " " + car.trim : "");
+  return <a className="shelf-card" href={"/vehicle/" + car.id}><div className="shelf-card-image">{car.image_urls?.[0] ? <img src={car.image_urls[0]} alt={title}/> : <div className="shelf-card-placeholder"><CarFront size={34}/></div>}<span>{label}</span></div><div className="shelf-card-copy"><small>{car.year} · {car.county}</small><b>{title}</b><strong>{money(car.price_kes)}</strong><em>Explore vehicle <ArrowRight size={14}/></em></div></a>;
+}
 
 function BrandMark({ size = 44 }: { size?: number }) {
   return <span className="brand-mark" style={{ width: size, height: size }} aria-hidden="true">
@@ -48,7 +53,7 @@ export default function Home() {
       try {
         const supabase = createClient();
         const { data, error } = await supabase.from("vehicles")
-          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, transmission, body_type, location, county, image_urls, video_url")
+          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, transmission, body_type, location, county, image_urls, video_url, featured, created_at")
           .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false });
         if (error) throw error;
         if (active) setCars((data ?? []) as Vehicle[]);
@@ -91,6 +96,10 @@ export default function Home() {
     if (sortOrder === "year_old") return a.year - b.year;
     return 0;
   }), [cars, query, make, model, county, type, fuel, transmission, minYear, maxYear, minPrice, maxPrice, sortOrder]);
+
+  const featuredCars = cars.filter(car => car.featured).slice(0, 6);
+  const latestCars = [...cars].sort((a,b) => new Date(b.created_at).getTime() - new Date(a.created_at).getTime()).slice(0, 6);
+  const valueCars = [...cars].sort((a,b) => a.price_kes - b.price_kes).slice(0, 6);
 
   const clearFilters = () => {
     setQuery(""); setMake("All"); setModel("All"); setCounty("All"); setType("All");
@@ -135,6 +144,12 @@ export default function Home() {
       <div><span className="trust-icon"><ClipboardCheck size={20}/></span><p><b>Informed decisions</b><small>Independent checks encouraged</small></p></div>
     </section>
 
+
+    <section className="home-shelves section" aria-label="Curated vehicle categories">
+      {featuredCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">HANDPICKED BY KETAM</span><h2>Featured cars<span className="heading-period">.</span></h2><p>Standout vehicles selected by our team.</p></div><a href="#cars">Explore all <ArrowRight size={15}/></a></div><div className="shelf-grid">{featuredCars.map(car=><ShelfCard key={"featured-"+car.id} car={car} label="FEATURED"/>)}</div></div>}
+      {latestCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">JUST ADDED</span><h2>Latest arrivals<span className="heading-period">.</span></h2><p>Fresh listings from our dealer partners.</p></div><a href="#cars">Explore all <ArrowRight size={15}/></a></div><div className="shelf-grid">{latestCars.map(car=><ShelfCard key={"latest-"+car.id} car={car} label="NEW ARRIVAL"/>)}</div></div>}
+      {valueCars.length > 0 && <div className="vehicle-shelf"><div className="shelf-heading"><div><span className="eyebrow dark">SMART VALUE</span><h2>Value picks<span className="heading-period">.</span></h2><p>Explore the lower-priced vehicles in our current collection.</p></div><a href="#cars">Compare prices <ArrowRight size={15}/></a></div><div className="shelf-grid">{valueCars.map(car=><ShelfCard key={"value-"+car.id} car={car} label="VALUE PICK"/>)}</div></div>}
+    </section>
     <section className="collection section" id="cars">
       <div className="collection-intro">
         <div className="section-heading"><div><div className="eyebrow dark">FIND YOUR DRIVE</div><h2>Explore the collection<span className="heading-period">.</span></h2><p className="section-lead">A closer look at vehicles currently presented by our dealer partners.</p></div><span className="collection-note"><span className="live-dot"/> Listings reviewed before publishing</span></div>
