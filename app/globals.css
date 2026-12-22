@@ -784,3 +784,91 @@ main .car-card:hover .car-image-open,main .car-image-open:focus-visible{opacity:
 main .car-image-open svg{color:#FF9A70}
 @media(hover:none){main .car-image-open{opacity:1;transform:none}}
 @media(prefers-reduced-motion:reduce){main .car-image-open{transition:none}}
+
+
+/* KETAM MOTORS — vehicle showroom detail experience */
+.vehicle-detail-page{min-height:100vh;background:#F1F4FA;color:#151B2B;font-family:'Inter',sans-serif}
+.vehicle-detail-header{height:76px;padding:0 clamp(20px,7vw,110px);display:flex;align-items:center;justify-content:space-between;background:#123CCB;color:#fff;position:sticky;top:0;z-index:20;box-shadow:0 8px 25px rgba(18,60,203,.16)}
+.vehicle-detail-brand{display:flex;align-items:center;gap:10px;color:#fff}
+.vehicle-detail-brand .brand-mark{width:42px;height:42px;border-radius:9px;background:#0D2FA8;border:0;border-bottom:3px solid #FF7139}
+.vehicle-detail-brand b{display:block;font:800 19px 'Sora',sans-serif;letter-spacing:.06em;line-height:1}
+.vehicle-detail-brand small{display:block;margin-top:5px;color:#FFB08F;font-size:8px;font-weight:800;letter-spacing:.36em}
+.vehicle-back-link{display:inline-flex;align-items:center;gap:9px;color:#fff;font-size:11px;font-weight:700}
+.vehicle-back-link:hover{color:#FFB08F}
+.vehicle-detail-wrap{width:min(1180px,calc(100% - 48px));margin:0 auto;padding:38px 0 76px}
+.vehicle-detail-kicker{color:#E95D2B;font-size:9px;font-weight:800;letter-spacing:.2em}
+.vehicle-detail-title{display:flex;align-items:flex-end;justify-content:space-between;gap:25px;margin:13px 0 25px}
+.vehicle-detail-title h1{margin:0;color:#151B2B;font:800 clamp(29px,4vw,48px)/1.08 'Sora',sans-serif;letter-spacing:-.06em}
+.vehicle-detail-title p{display:flex;align-items:center;gap:7px;margin:12px 0 0;color:#738096;font-size:12px}
+.vehicle-detail-title p svg{color:#123CCB}
+.vehicle-detail-title>strong{flex:none;padding:15px 19px;border-radius:10px;background:#123CCB;color:#fff;font:700 clamp(18px,2vw,25px) 'Space Grotesk',sans-serif;box-shadow:0 12px 26px rgba(18,60,203,.17)}
+.vehicle-gallery-layout{display:grid;grid-template-columns:minmax(0,1fr) 245px;gap:15px}
+.vehicle-gallery-main{position:relative;min-height:480px;overflow:hidden;border-radius:16px;background:#DCE4F1;box-shadow:0 18px 45px rgba(21,27,43,.09)}
+.vehicle-gallery-main>img{display:block;width:100%;height:100%;min-height:480px;max-height:650px;object-fit:cover}
+.vehicle-gallery-empty{min-height:480px;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:12px;color:#7C8AA2}
+.vehicle-gallery-empty svg{color:#123CCB}
+.vehicle-gallery-empty span{font-size:9px;font-weight:800;letter-spacing:.16em}
+.vehicle-gallery-nav{position:absolute;left:15px;right:15px;bottom:15px;display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border:1px solid rgba(255,255,255,.22);border-radius:9px;background:rgba(12,28,73,.76);backdrop-filter:blur(12px);color:#fff;font-size:10px;font-weight:700}
+.vehicle-gallery-nav button{border:0;background:transparent;color:#fff;font-size:10px;font-weight:800;cursor:pointer;padding:7px}
+.vehicle-gallery-nav button:hover{color:#FF9A70}
+.vehicle-gallery-side{display:flex;flex-direction:column;gap:12px;padding:15px;border:1px solid #E1E7F1;border-radius:16px;background:#fff}
+.vehicle-gallery-count{font-size:9px;font-weight:800;letter-spacing:.16em;color:#738096}
+.vehicle-gallery-thumbnails{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+.vehicle-gallery-thumbnails button{height:88px;padding:0;border:2px solid transparent;border-radius:8px;overflow:hidden;background:#E8EDF5;cursor:pointer}
+.vehicle-gallery-thumbnails button.active{border-color:#123CCB;box-shadow:0 0 0 2px rgba(18,60,203,.12)}
+.vehicle-gallery-thumbnails img{width:100%;height:100%;object-fit:cover;display:block}
+.vehicle-video-box{margin-top:auto;padding-top:13px;border-top:1px solid #E9EDF4}
+.vehicle-video-box small{display:block;margin-bottom:9px;color:#738096;font-size:8px;font-weight:800;letter-spacing:.15em}
+.vehicle-video-box video{width:100%;max-height:160px;border-radius:8px;background:#101827}
+.vehicle-detail-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:17px 0 42px}
+.vehicle-detail-facts>div{display:grid;gap:9px;padding:19px 20px;border:1px solid #E1E7F1;border-radius:11px;background:#fff}
+.vehicle-detail-facts small{color:#8A94A5;font-size:8px;font-weight:800;letter-spacing:.16em}
+.vehicle-detail-facts b{display:flex;align-items:center;gap:8px;color:#202B40;font:700 13px 'Sora',sans-serif}
+.vehicle-detail-facts b svg{color:#123CCB}
+.buyer-enquiry-panel{padding:clamp(22px,4vw,42px);border-radius:16px;background:#fff;border:1px solid #E1E7F1;box-shadow:0 18px 45px rgba(21,27,43,.055);scroll-margin-top:100px}
+.buyer-enquiry-heading h2{margin:10px 0 8px;color:#151B2B;font:800 clamp(25px,3vw,35px) 'Sora',sans-serif;letter-spacing:-.05em}
+.buyer-enquiry-heading p{margin:0;color:#738096;font-size:12px;line-height:1.7}
+.buyer-enquiry-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-top:25px}
+.buyer-enquiry-form label{display:flex;flex-direction:column;gap:8px;color:#344158;font-size:10px;font-weight:800}
+.buyer-enquiry-form label span{color:#929BAB;font-weight:500}
+.buyer-enquiry-form input:not([type=checkbox]),.buyer-enquiry-form textarea{width:100%;border:1px solid #DCE3EF;border-radius:8px;background:#FBFCFE;padding:13px 14px;color:#151B2B;font:500 12px 'Inter',sans-serif;outline:none}
+.buyer-enquiry-form input:focus,.buyer-enquiry-form textarea:focus{border-color:#123CCB;box-shadow:0 0 0 3px rgba(18,60,203,.09)}
+.buyer-enquiry-wide{grid-column:1/-1}
+.buyer-enquiry-form .buyer-inspection-choice{flex-direction:row;align-items:center;gap:10px;padding:14px;border-radius:8px;background:#F1F4FA;color:#344158;line-height:1.5}
+.buyer-inspection-choice input{width:17px;height:17px;accent-color:#123CCB}
+.vehicle-enquiry-button{grid-column:1/-1;display:flex;align-items:center;justify-content:center;gap:14px;min-height:54px;border:0;border-radius:8px;background:#FF7139;color:#151B2B;font-size:11px;font-weight:900;cursor:pointer;transition:transform .2s,background .2s}
+.vehicle-enquiry-button:hover{background:#FF956B;transform:translateY(-2px)}
+.vehicle-enquiry-button:disabled{opacity:.6;cursor:wait;transform:none}
+.enquiry-success,.enquiry-error{display:flex;align-items:center;gap:9px;margin-top:20px;padding:13px 15px;border-radius:8px;font-size:11px;font-weight:700}
+.enquiry-success{background:#EAF8F0;color:#17643B}
+.enquiry-error{background:#FFF0EE;color:#A52D25}
+.vehicle-detail-note{max-width:850px;margin:19px auto 0;color:#7B879A;font-size:10px;line-height:1.8;text-align:center}
+.vehicle-detail-loading{min-height:65vh;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:16px;color:#53627B;font-size:13px}
+.vehicle-detail-loading a{color:#123CCB;font-weight:800}
+@media(max-width:760px){
+ .vehicle-detail-header{height:68px;padding-inline:18px}
+ .vehicle-detail-wrap{width:calc(100% - 30px);padding:25px 0 48px}
+ .vehicle-detail-title{align-items:flex-start;flex-direction:column;gap:14px}
+ .vehicle-detail-title>strong{padding:12px 15px}
+ .vehicle-gallery-layout{grid-template-columns:1fr;gap:10px}
+ .vehicle-gallery-main,.vehicle-gallery-main>img,.vehicle-gallery-empty{min-height:300px}
+ .vehicle-gallery-main>img{height:300px}
+ .vehicle-gallery-side{padding:11px}
+ .vehicle-gallery-thumbnails{display:flex;overflow-x:auto;padding-bottom:3px}
+ .vehicle-gallery-thumbnails button{flex:0 0 105px;height:72px}
+ .vehicle-video-box{margin-top:4px}
+ .vehicle-detail-facts{gap:8px;margin:12px 0 28px}
+ .vehicle-detail-facts>div{padding:13px 10px;gap:7px}
+ .vehicle-detail-facts b{font-size:10px;line-height:1.45}
+ .buyer-enquiry-form{grid-template-columns:1fr;gap:13px}
+ .buyer-enquiry-wide,.vehicle-enquiry-button{grid-column:1}
+}
+@media(max-width:430px){
+ .vehicle-back-link{font-size:0;gap:0}
+ .vehicle-back-link svg{width:20px;height:20px}
+ .vehicle-detail-title h1{font-size:29px}
+ .vehicle-gallery-main,.vehicle-gallery-main>img,.vehicle-gallery-empty{min-height:245px}
+ .vehicle-gallery-main>img{height:245px}
+ .vehicle-detail-facts{grid-template-columns:1fr}
+ .vehicle-detail-facts>div{grid-template-columns:82px 1fr;align-items:center}
+}
