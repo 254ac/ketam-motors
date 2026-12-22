@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Sora:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 :root{--navy:#101b2d;--navy2:#1b2b42;--red:#b72e3b;--ink:#172033;--muted:#788292;--paper:#f5f4f1;--line:#e5e3df}\n/* KETAM MOTORS public brand palette: navy, red, black and white */\nmain{--navy:#0b1730;--navy2:#142442;--red:#c6283d;--ink:#111827;--muted:#707b8b;--paper:#f5f7fa;--line:#e3e8ef}\nmain .collection{background:#f5f7fa}\nmain .approach{background:#fff}\nmain .header,main footer{background:#fff}\nmain .brand-mark{background:#0b1730;border-bottom:3px solid #c6283d}\nmain .brand b{color:#0b1730}\nmain .brand small{color:#c6283d}\nmain .hero{background-color:#0b1730}\nmain .hero h1 em{color:#fff}\nmain .dealer-band{background:#0b1730}\nmain .dealer-btn,main .hero-btn{background:#c6283d}\nmain .car-tag{border-left:2px solid #c6283d}\nmain .vehicle-filter-panel>button:hover{background:#0b1730;border-color:#0b1730}
 *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:#fff;color:var(--ink);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button,input,select{font:inherit}
 .header{height:86px;display:flex;align-items:center;justify-content:space-between;padding:0 max(7vw,24px);background:#fff;position:relative;z-index:5}.brand{display:flex;align-items:center;gap:11px;color:var(--navy)}.brand-mark{width:44px;height:44px;border-radius:3px;background:var(--navy);color:#fff;display:grid;place-items:center;border-bottom:2px solid var(--red)}.brand b{font:800 22px Manrope;letter-spacing:.1em;display:block;line-height:1}.brand small{display:block;color:var(--red);font-size:9px;font-weight:800;letter-spacing:.38em;margin-top:5px}.nav{display:flex;align-items:center;gap:38px;font-size:12px;font-weight:600;color:#505969}.nav a:hover{color:var(--red)}.nav-cta{border:1px solid #d8d8d5;padding:13px 17px;display:flex;align-items:center;gap:14px;color:var(--navy)!important}.menu-btn{display:none;border:0;background:none;color:var(--navy)}
@@ -424,5 +424,127 @@ main .admin-footer-link{font-size:9px;color:#8b95a4}
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
+  }
+}
+
+
+/* KETAM MOTORS approved brand refresh: Electric Blue + Sunset Orange */
+main {
+  --navy: #123CCB;
+  --navy2: #0D2FA8;
+  --red: #FF7139;
+  --ink: #151B2B;
+  --muted: #687386;
+  --paper: #F1F4FA;
+  --line: #E1E7F0;
+  color: var(--ink);
+  font-family: 'Inter', sans-serif;
+}
+main .header {
+  background: #123CCB;
+  color: #fff;
+  box-shadow: 0 5px 22px rgba(18,60,203,.14);
+}
+main .brand { color: #fff; }
+main .brand-mark {
+  background: #0D2FA8;
+  color: #fff;
+  border-bottom: 3px solid #FF7139;
+}
+main .brand-wordmark b, main .brand b { color: #fff; font-family: 'Sora', sans-serif; }
+main .brand-wordmark small, main .brand small { color: #FF9A70; }
+main .nav { color: #fff; }
+main .nav a:hover { color: #FFB08F; }
+main .nav-cta {
+  border-color: rgba(255,255,255,.42);
+  color: #fff !important;
+}
+main .menu-btn { color: #fff; }
+main .hero { background-color: #123CCB; }
+main .hero-shade {
+  background: linear-gradient(90deg, rgba(8,28,105,.94) 0%, rgba(13,47,168,.76) 44%, rgba(13,47,168,.12) 100%);
+}
+main .eyebrow { color: #FFB08F; }
+main .eyebrow span { background: #FF7139; }
+main .hero h1, main h2, main .dealer-band h2 {
+  font-family: 'Sora', sans-serif;
+}
+main .hero h1 em { color: #FF8A5B; }
+main .hero-content > p { color: #E7EDFF; }
+main .hero-btn, main .dealer-btn {
+  background: #FF7139;
+  color: #151B2B;
+  border-radius: 7px;
+  box-shadow: 0 8px 22px rgba(255,113,57,.2);
+}
+main .hero-btn:hover, main .dealer-btn:hover {
+  background: #FF8A5B;
+  transform: translateY(-2px);
+}
+main .hero-bottom {
+  background: linear-gradient(90deg, rgba(18,60,203,.38), rgba(13,47,168,.1));
+  color: #fff;
+}
+main .collection { background: #F1F4FA; }
+main .section-heading h2, main .approach h2 { color: #151B2B; }
+main .eyebrow.dark, main .text-link { color: #E95D2B; }
+main .searchbar, main .vehicle-filter-panel, main .car-card {
+  border-radius: 12px;
+}
+main .searchbar, main .vehicle-filter-panel { border-color: #E1E7F0; }
+main .vehicle-filter-panel > button {
+  background: #123CCB;
+  border-color: #123CCB;
+  color: #fff;
+  border-radius: 7px;
+}
+main .vehicle-filter-panel > button:hover {
+  background: #0D2FA8;
+  border-color: #0D2FA8;
+}
+main .car-card {
+  border: 1px solid #E2E8F2;
+  box-shadow: 0 8px 24px rgba(21,27,43,.045);
+}
+main .car-card:hover { box-shadow: 0 16px 34px rgba(18,60,203,.12); }
+main .car-tag {
+  color: #fff;
+  background: #FF7139;
+  border-left: 0;
+  border-radius: 5px;
+}
+main .car-year span, main .car-action svg { color: #FF7139; }
+main .car-info h3 { color: #151B2B; font-family: 'Sora', sans-serif; }
+main .car-price {
+  color: #123CCB;
+  font-family: 'Space Grotesk', sans-serif;
+}
+main .car-action { color: #123CCB; }
+main .approach { background: #fff; }
+main .approach-points span { color: #FF7139; }
+main .approach-points b { color: #151B2B; font-family: 'Sora', sans-serif; }
+main .dealer-band {
+  background: linear-gradient(120deg, #123CCB 0%, #0D2FA8 100%);
+}
+main .dealer-band:before {
+  background: radial-gradient(circle at 78% 45%, rgba(255,113,57,.18), transparent 36%);
+}
+main .dealer-art { color: #FF9A70; }
+main footer {
+  background: #0D2FA8;
+  color: #E7EDFF;
+  border-top: 4px solid #FF7139;
+}
+main footer p, main .footer-contact a { color: #FFB08F; }
+main footer > small { color: #C7D3FF; }
+main .admin-footer-link { color: #DCE5FF; border-color: rgba(255,255,255,.35); }
+main .admin-footer-link:hover { color: #FFB08F; border-color: #FFB08F; }
+main .brand-wordmark b, main footer .brand b { letter-spacing: .025em; }
+main .menu-btn { border-radius: 6px; }
+@media (max-width: 600px) {
+  main .nav { background: #123CCB; color: #fff; }
+  main .nav-cta { border-color: rgba(255,255,255,.45); }
+  main .hero-shade {
+    background: linear-gradient(90deg, rgba(8,28,105,.94), rgba(13,47,168,.76) 70%, rgba(13,47,168,.42));
   }
 }
