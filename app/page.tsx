@@ -174,7 +174,7 @@ export default function Home() {
           <div className="car-info"><div className="car-year">{car.year} <span>·</span> {car.body_type ?? "Vehicle"}</div><h3>{title}</h3><div className="car-price">{money(car.price_kes)}</div>
             <div className="car-specs"><span><Gauge size={14}/>{car.mileage_km == null ? "Mileage on request" : `${car.mileage_km.toLocaleString("en-KE")} km`}</span><span><Fuel size={14}/>{car.fuel_type ?? "Fuel on request"}</span></div>
             <div className="car-location"><MapPin size={14}/>{car.location}, {car.county}</div>
-            <a className="car-action" href={`${contact}%20-%20I%20am%20interested%20in%20the%20${encodeURIComponent(car.year + " " + title)}`} target="_blank" rel="noreferrer">Request details <ArrowRight size={16}/></a>
+            <a className="car-action" href={`/vehicle/${car.id}#enquire`}>View vehicle &amp; enquire <ArrowRight size={16}/></a>
           </div>
         </article>;
       })}</div>}
