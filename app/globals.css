@@ -1239,3 +1239,37 @@ main .hero-proof{color:#F4F4F4}
  .admin-page .admin-toolbar{background:#10141B!important}
  .admin-page .admin-work-queue{padding:14px 11px}
 }
+
+
+/* KETAM MOTORS — shared route loading experience */
+.ketam-loading{
+ min-height:100svh;width:100%;display:grid;place-items:center;position:relative;overflow:hidden;
+ background:radial-gradient(ellipse at 50% 42%,rgba(18,60,203,.16),transparent 38%),#080A0E;
+ color:#F7F8FA;font-family:Inter,Arial,sans-serif;isolation:isolate;
+}
+.ketam-loading:before,.ketam-loading:after{
+ content:"";position:absolute;width:min(76vw,560px);height:1px;left:50%;top:50%;
+ background:linear-gradient(90deg,transparent,rgba(255,113,57,.55),rgba(18,60,203,.6),transparent);
+ transform:translate(-50%,-50%);opacity:.38;
+}
+.ketam-loading:after{transform:translate(-50%,-50%) rotate(90deg);width:min(58vw,420px);opacity:.2}
+.ketam-loading-inner{position:relative;z-index:1;display:flex;align-items:center;flex-direction:column;padding:32px;text-align:center}
+.ketam-loading-mark{
+ width:66px;height:66px;border:1px solid rgba(255,255,255,.18);border-radius:19px;
+ display:grid;place-items:center;margin-bottom:22px;position:relative;
+ background:linear-gradient(145deg,#151B2B,#0D1119);box-shadow:0 16px 55px rgba(0,0,0,.4);
+ animation:ketam-mark-breathe 2.4s ease-in-out infinite;
+}
+.ketam-loading-mark:before{content:"";position:absolute;inset:-5px;border-radius:23px;border:1px solid rgba(255,113,57,.42);animation:ketam-ring 2.2s ease-out infinite}
+.ketam-loading-mark span{font:800 29px/1 Sora,Inter,sans-serif;letter-spacing:-.09em;color:#fff}
+.ketam-loading-mark span:after{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:#FF7139;margin:0 0 3px 3px}
+.ketam-loading-wordmark{font:800 clamp(24px,5vw,31px)/1 Sora,Inter,sans-serif;letter-spacing:.13em}
+.ketam-loading-wordmark span{color:#FF7139}
+.ketam-loading-tagline{margin-top:10px;color:#AAB3C1;font-size:9px;font-weight:700;letter-spacing:.32em}
+.ketam-loading-track{width:132px;height:2px;margin-top:31px;border-radius:9px;background:#252C38;overflow:hidden}
+.ketam-loading-track i{display:block;width:42%;height:100%;border-radius:9px;background:linear-gradient(90deg,#123CCB,#FF7139);animation:ketam-track-run 1.35s cubic-bezier(.65,0,.35,1) infinite}
+.ketam-loading-caption{margin-top:13px;color:#778292;font-size:9px;font-weight:600;letter-spacing:.2em;text-transform:uppercase}
+@keyframes ketam-mark-breathe{0%,100%{transform:translateY(0);box-shadow:0 16px 55px rgba(0,0,0,.4)}50%{transform:translateY(-4px);box-shadow:0 20px 65px rgba(18,60,203,.18)}}
+@keyframes ketam-ring{0%{transform:scale(.94);opacity:.7}100%{transform:scale(1.2);opacity:0}}
+@keyframes ketam-track-run{0%{transform:translateX(-115%)}100%{transform:translateX(340%)}}
+@media(prefers-reduced-motion:reduce){.ketam-loading-mark,.ketam-loading-mark:before,.ketam-loading-track i{animation:none!important}.ketam-loading-track i{width:100%;opacity:.75}}
