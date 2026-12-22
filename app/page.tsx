@@ -17,7 +17,7 @@ function BrandMark({ size = 44 }: { size?: number }) {
     <svg viewBox="0 0 48 48" width="72%" height="72%" fill="none" xmlns="http://www.w3.org/2000/svg">
       <path d="M24 3.5 42 10.8v13.1c0 10.2-6.5 17.2-18 21.1C12.5 41.1 6 34.1 6 23.9V10.8L24 3.5Z" stroke="currentColor" strokeWidth="2.2"/>
       <path d="M16 14v21m0-10.5 17-11M22 25l12 10" stroke="currentColor" strokeWidth="3.8" strokeLinecap="square" strokeLinejoin="miter"/>
-      <path d="M9 39h30" stroke="#C6283D" strokeWidth="4" strokeLinecap="square"/>
+      <path d="M9 39h30" stroke="#FF7139" strokeWidth="4" strokeLinecap="square"/>
     </svg>
   </span>;
 }
