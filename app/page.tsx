@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
-import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck } from "lucide-react";
+import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck, BadgeCheck, Headset, ClipboardCheck, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 
 type Vehicle = {
@@ -101,22 +101,41 @@ export default function Home() {
     <header className="header">
       <a className="brand" href="#"><BrandMark /><span className="brand-wordmark"><b>KETAM</b><small>MOTORS</small></span></a>
       <nav className={mobileOpen ? "nav nav-open" : "nav"}>
-        <a href="#cars" onClick={() => setMobileOpen(false)}>Collection</a><a href="/request-car" onClick={() => setMobileOpen(false)}>Request a car</a><a href="#about" onClick={() => setMobileOpen(false)}>Our approach</a><a href="#dealers" onClick={() => setMobileOpen(false)}>Dealers</a>
+        <a href="#cars" onClick={() => setMobileOpen(false)}>Find a car</a><a href="/request-car" onClick={() => setMobileOpen(false)}>Car finder</a><a href="#about" onClick={() => setMobileOpen(false)}>Why KETAM</a><a href="#dealers" onClick={() => setMobileOpen(false)}>For dealers</a>
         <a className="nav-cta" href={contact} target="_blank" rel="noreferrer">Private enquiry <ArrowRight size={16}/></a>
       </nav>
       <button className="menu-btn" onClick={() => setMobileOpen(!mobileOpen)} aria-label="Toggle menu">{mobileOpen ? <X/> : <Menu/>}</button>
     </header>
 
     <section className="hero"><div className="hero-shade"/>
-      <div className="hero-content"><div className="eyebrow"><span/> KENYA · CURATED AUTOMOTIVE MARKETPLACE</div>
-        <h1>Drive something<br/><em>exceptional.</em></h1><p>A considered collection of pre-owned vehicles, introduced by trusted dealers.</p>
-        <a href="#cars" className="hero-btn">Discover the collection <ArrowRight size={18}/></a>
-      </div><div className="hero-bottom"><span>TRUST MOVES US.</span><span>MOMBASA · KENYA</span></div>
+      <div className="hero-content">
+        <div className="hero-kicker"><span className="hero-kicker-dot"/> KENYA'S AUTOMOTIVE MARKETPLACE <span className="hero-kicker-line"/></div>
+        <h1>The right car.<br/><em>The right move.</em></h1>
+        <p>Discover standout pre-owned vehicles from reviewed dealers. Find your next drive with more clarity, confidence and personal support.</p>
+        <div className="hero-actions">
+          <a href="#cars" className="hero-btn">Explore available cars <ArrowRight size={18}/></a>
+          <a href="/request-car" className="hero-secondary">Can't find it? Request a car <ArrowRight size={16}/></a>
+        </div>
+        <div className="hero-proof"><span><BadgeCheck size={16}/> Reviewed dealer partners</span><span><ShieldCheck size={16}/> Buyer-first support</span></div>
+      </div>
+      <div className="hero-side-note"><span>01 / DISCOVER</span><i/> <span>TRUST MOVES US</span></div>
+      <div className="hero-bottom"><span>YOUR NEXT CHAPTER STARTS HERE.</span><span>MOMBASA · KENYA</span></div>
+    </section>
+
+    <section className="trust-ribbon" aria-label="KETAM marketplace approach">
+      <div><span className="trust-icon"><BadgeCheck size={20}/></span><p><b>Reviewed partners</b><small>Dealer checks before onboarding</small></p></div>
+      <div><span className="trust-icon"><Headset size={20}/></span><p><b>Personal assistance</b><small>We help coordinate your enquiry</small></p></div>
+      <div><span className="trust-icon"><ClipboardCheck size={20}/></span><p><b>Informed decisions</b><small>Independent checks encouraged</small></p></div>
     </section>
 
     <section className="collection section" id="cars">
-      <div className="section-heading"><div><div className="eyebrow dark">THE COLLECTION</div><h2>Selected vehicles</h2></div><span className="collection-note">Verified dealer listings</span></div>
-      <div className="searchbar"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Search make, model or location"/></div>
+      <div className="collection-intro">
+        <div className="section-heading"><div><div className="eyebrow dark">FIND YOUR DRIVE</div><h2>Explore the collection<span className="heading-period">.</span></h2><p className="section-lead">A closer look at vehicles currently presented by our dealer partners.</p></div><span className="collection-note"><span className="live-dot"/> Listings reviewed before publishing</span></div>
+        <div className="collection-search">
+          <div className="searchbar"><Search size={19}/><input value={query} onChange={e => setQuery(e.target.value)} placeholder="Try Toyota, Mazda, SUV or Mombasa"/></div>
+          <a href="/request-car" className="search-request-link">Looking for something specific? <b>Tell us what you need <ArrowRight size={15}/></b></a>
+        </div>
+      </div>
       <div className="vehicle-filter-panel" aria-label="Filter vehicles">
         <label><span>Make</span><select value={make} onChange={e => { setMake(e.target.value); setModel("All"); }}><option value="All">All makes</option>{makes.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
         <label><span>Model</span><select value={model} onChange={e => setModel(e.target.value)}><option value="All">All models</option>{models.map(v => <option key={v} value={v}>{v}</option>)}</select></label>
@@ -130,7 +149,7 @@ export default function Home() {
         <label><span>Max price (KSh)</span><input type="number" inputMode="numeric" min="0" placeholder="No maximum" value={maxPrice} onChange={e => setMaxPrice(e.target.value)} /></label>
         <button type="button" onClick={clearFilters}>Clear filters</button>
       </div>
-      <div className="results-line"><div>{loading ? "LOADING COLLECTION" : `${filtered.length} VEHICLES`} <span>Listings are reviewed before appearing here</span></div><label className="sort-control">SORT BY <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}><option value="newest">Recommended</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="year_new">Newest year</option><option value="year_old">Oldest year</option></select></label></div>
+      <div className="results-line"><div>{loading ? "UPDATING COLLECTION" : `${filtered.length} ${filtered.length === 1 ? "VEHICLE" : "VEHICLES"} FOUND`} <span>Explore the current selection</span></div><label className="sort-control">SORT BY <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}><option value="newest">Recommended</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="year_new">Newest year</option><option value="year_old">Oldest year</option></select></label></div>
       {loadError ? <div className="empty"><ShieldCheck size={25}/><p>Our collection is temporarily unavailable. Please try again shortly.</p></div>
       : loading ? <div className="empty"><CarFront size={28}/><p>Preparing the collection…</p></div>
       : filtered.length === 0 ? <div className="empty"><CarFront size={28}/><p>{cars.length === 0 ? "Our first selected vehicles are being prepared. Check back soon." : "No matching vehicles. Try another search."}</p></div>
@@ -154,7 +173,14 @@ export default function Home() {
     </section>
 
 
-    <section className="approach section" id="about"><div className="approach-copy"><div className="eyebrow dark">THE KETAM STANDARD</div><h2>Confidence, at every step.</h2><p>We connect you with reviewed dealers and help arrange your viewing. Independent inspection and document checks are always encouraged.</p><a href={contact} target="_blank" rel="noreferrer" className="text-link">Speak with our team <ArrowRight size={16}/></a></div><div className="approach-points"><div><span>01</span><b>Reviewed partners</b></div><div><span>02</span><b>Considered listings</b></div><div><span>03</span><b>Personal assistance</b></div></div></section>
+    <section className="approach section" id="about">
+      <div className="approach-visual"><div className="approach-visual-image"/><div className="approach-stamp"><Sparkles size={18}/><b>TRUST<br/>MOVES US.</b></div><span className="approach-image-caption">A smarter way to find your next vehicle</span></div>
+      <div className="approach-copy"><div className="eyebrow dark">THE KETAM DIFFERENCE</div><h2>More than a listing. <span>A better way to buy.</span></h2><p>Buying a vehicle is a big decision. KETAM connects you with reviewed dealer partners and helps coordinate the next steps, so you can ask better questions and make a more informed choice.</p><a href={contact} target="_blank" rel="noreferrer" className="text-link">Talk to our team <ArrowRight size={16}/></a>
+        <div className="approach-points"><div><span>01</span><b>Dealer partners reviewed</b></div><div><span>02</span><b>Enquiries coordinated</b></div><div><span>03</span><b>Independent checks encouraged</b></div></div>
+      </div>
+    </section>
+
+    <section className="request-strip"><div><span className="request-strip-kicker">YOUR SEARCH DOESN'T END HERE</span><h2>Have a particular car in mind?</h2><p>Tell us the make, model and budget you're considering. Our team can help you take the next step.</p></div><a href="/request-car">Request a vehicle <ArrowRight size={18}/></a></section>
 
     <section className="dealer-band" id="dealers"><div><div className="eyebrow">FOR SELECTED DEALERS</div><h2>Meet your next<br/>serious buyer.</h2><p>Join our dealer network and present your vehicles to buyers across Kenya.</p><a href="/dealer" target="_blank" rel="noreferrer" className="dealer-btn">Dealer sign in / register <ArrowRight size={17}/></a></div><div className="dealer-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><CarFront size={112} strokeWidth={1}/><span>TRUST MOVES US.</span></div></section>
 
