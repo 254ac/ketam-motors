@@ -72,7 +72,7 @@ export default function VehiclePage() {
     </header>
     <div className="vehicle-detail-wrap">
       <div className="vehicle-detail-kicker">KETAM MOTORS · VEHICLE GALLERY</div>
-      <div className="vehicle-detail-title"><div><h1>{car.year} {title}</h1><p><MapPin size={15}/>{car.location}, {car.county}</p></div><strong>{money(car.price_kes)}</strong></div>
+      <div className="vehicle-detail-title"><div><h1>{car.year} {title}</h1><p><MapPin size={15}/>{car.location}, {car.county}</p></div><div className="vehicle-price-actions"><strong>{money(car.price_kes)}</strong><a href="#enquire">Arrange a viewing <ArrowRight size={15}/></a></div></div>
       <section className="vehicle-gallery-layout">
         <div className="vehicle-gallery-main">
           {selected ? <img src={selected} alt={title + " photo " + (activePhoto + 1)}/> : <div className="vehicle-gallery-empty"><CarFront size={48}/><span>PHOTOGRAPHS ON REQUEST</span></div>}
