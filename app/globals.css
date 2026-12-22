@@ -752,3 +752,22 @@ main a:focus-visible,main button:focus-visible,main input:focus-visible,main sel
  main .sort-control{display:flex;align-items:center;gap:6px}
  main .sort-control select{max-width:145px}
 }
+
+
+/* Hero showroom detail — restrained editorial overlay */
+main .hero-showcase{position:absolute;z-index:3;right:clamp(34px,7vw,112px);bottom:112px;width:252px;padding:21px 21px 17px;border:1px solid rgba(255,255,255,.28);border-radius:12px;background:rgba(9,31,111,.55);backdrop-filter:blur(14px);box-shadow:0 20px 55px rgba(4,16,62,.24);color:#fff;animation:ketam-showcase-in .8s .35s both}
+main .hero-showcase-top{display:flex;align-items:center;gap:10px;color:#DCE6FF;font-size:8px;font-weight:800;letter-spacing:.15em}
+main .hero-showcase-mark{display:grid;place-items:center;width:34px;height:34px;border-radius:8px;background:rgba(255,255,255,.12)}
+main .hero-showcase-mark .brand-mark{width:29px!important;height:29px!important;border-radius:5px;border:0;background:transparent}
+main .hero-showcase-number{margin-top:20px;font:700 56px/.95 'Space Grotesk',sans-serif;letter-spacing:-.07em;color:#fff}
+main .hero-showcase-label{margin-top:7px;color:#FFB08F;font-size:8px;font-weight:800;letter-spacing:.15em}
+main .hero-showcase-rule{height:2px;margin:17px 0 14px;background:rgba(255,255,255,.18)}
+main .hero-showcase-rule span{display:block;width:38%;height:2px;background:#FF7139}
+main .hero-showcase-bottom{display:flex;align-items:center;gap:9px;color:#fff}
+main .hero-showcase-bottom>span{color:#FF9A70;font:700 10px 'Space Grotesk',sans-serif}
+main .hero-showcase-bottom b{flex:1;font:600 9px 'Inter',sans-serif}
+main .hero-showcase-bottom svg{color:#FF9A70}
+@keyframes ketam-showcase-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:1100px){main .hero-showcase{right:28px;bottom:88px;width:215px;padding:16px;opacity:.94}main .hero-showcase-number{font-size:45px}}
+@media(max-width:850px){main .hero-showcase{display:none}}
+@media(prefers-reduced-motion:reduce){main .hero-showcase{animation:none}}
