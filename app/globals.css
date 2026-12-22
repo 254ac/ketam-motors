@@ -771,3 +771,16 @@ main .hero-showcase-bottom svg{color:#FF9A70}
 @media(max-width:1100px){main .hero-showcase{right:28px;bottom:88px;width:215px;padding:16px;opacity:.94}main .hero-showcase-number{font-size:45px}}
 @media(max-width:850px){main .hero-showcase{display:none}}
 @media(prefers-reduced-motion:reduce){main .hero-showcase{animation:none}}
+
+
+/* Vehicle imagery and discovery actions */
+main .car-photo{position:relative;isolation:isolate}
+main .car-photo:after{content:"";position:absolute;inset:42% 0 0;z-index:1;pointer-events:none;background:linear-gradient(0deg,rgba(9,22,58,.66),transparent)}
+main .car-photo .car-tag{z-index:3}
+main .car-availability{position:absolute;z-index:3;top:13px;right:13px;display:inline-flex;align-items:center;gap:7px;padding:8px 10px;border:1px solid rgba(255,255,255,.42);border-radius:5px;background:rgba(13,28,66,.68);backdrop-filter:blur(8px);color:#fff;font-size:8px;font-weight:800;letter-spacing:.1em}
+main .car-availability:before{content:"";width:6px;height:6px;border-radius:50%;background:#FF9A70;box-shadow:0 0 0 3px rgba(255,154,112,.18)}
+main .car-image-open{position:absolute;z-index:3;left:16px;bottom:14px;display:inline-flex;align-items:center;gap:9px;color:#fff;font-size:10px;font-weight:800;letter-spacing:.02em;opacity:0;transform:translateY(5px);transition:opacity .2s,transform .2s}
+main .car-card:hover .car-image-open,main .car-image-open:focus-visible{opacity:1;transform:translateY(0)}
+main .car-image-open svg{color:#FF9A70}
+@media(hover:none){main .car-image-open{opacity:1;transform:none}}
+@media(prefers-reduced-motion:reduce){main .car-image-open{transition:none}}
