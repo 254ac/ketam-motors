@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { ArrowLeft, ArrowRight, CarFront, MapPin, Gauge, Fuel, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import KetamLoader from "@/components/KetamLoader";
 
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
@@ -19,6 +20,7 @@ export default function VehiclePage() {
   const params = useParams<{ id: string }>();
   const [car, setCar] = useState<Vehicle | null>(null);
   const [loading, setLoading] = useState(true);
+  const [retryCount, setRetryCount] = useState(0);
   const [error, setError] = useState("");
   const [activePhoto, setActivePhoto] = useState(0);
   const [buyerName, setBuyerName] = useState("");
@@ -34,21 +36,29 @@ export default function VehiclePage() {
   useEffect(() => {
     let alive = true;
     async function load() {
-      const supabase = createClient();
-      const { data, error } = await supabase.from("vehicles")
-        .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls, video_url")
-        .eq("id", params.id).eq("status", "active").maybeSingle();
-      if (!alive) return;
-      if (error || !data) setError("This vehicle listing is unavailable.");
-      else setCar(data as Vehicle);
-      setLoading(false);
+      setLoading(true);
+      setError("");
+      try {
+        const supabase = createClient();
+        const { data, error } = await supabase.from("vehicles")
+          .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls, video_url")
+          .eq("id", params.id).eq("status", "active").maybeSingle()
+          .abortSignal(AbortSignal.timeout(15000));
+        if (!alive) return;
+        if (error || !data) setError("This vehicle listing is unavailable or no longer active.");
+        else setCar(data as Vehicle);
+      } catch {
+        if (alive) setError("We could not load this vehicle. Check your connection and try again.");
+      } finally {
+        if (alive) setLoading(false);
+      }
     }
     if (params.id) load();
     return () => { alive = false; };
-  }, [params.id]);
+  }, [params.id, retryCount]);
 
-  if (loading) return <main className="vehicle-detail-page"><div className="vehicle-detail-loading">Loading vehicle photos…</div></main>;
-  if (error || !car) return <main className="vehicle-detail-page"><div className="vehicle-detail-loading"><p>{error || "Vehicle not found."}</p><Link href="/">← Back to collection</Link></div></main>;
+  if (loading) return <KetamLoader label="Loading vehicle details" />;
+  if (error || !car) return <main className="vehicle-detail-page"><div className="vehicle-detail-loading"><p>{error || "Vehicle not found."}</p>{error && <button type="button" onClick={() => setRetryCount(value => value + 1)}>Try again</button>}<Link href="/">← Back to collection</Link></div></main>;
 
   const title = car.make + " " + car.model + (car.trim ? " " + car.trim : "");
   const images = car.image_urls ?? [];
