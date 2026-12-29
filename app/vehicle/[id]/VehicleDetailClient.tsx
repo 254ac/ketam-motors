@@ -5,6 +5,7 @@ import Link from "next/link";
 import { ArrowLeft, ArrowRight, CarFront, MapPin, Gauge, Fuel, CheckCircle2 } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import KetamLoader from "@/components/KetamLoader";
+import { withTimeout } from "@/lib/withTimeout";
 
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
@@ -38,10 +39,9 @@ export default function VehicleDetailClient({ vehicleId }: { vehicleId: string }
       setError("");
       try {
         const supabase = createClient();
-        const { data, error } = await supabase.from("vehicles")
+        const { data, error } = await withTimeout(supabase.from("vehicles")
           .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, body_type, location, county, image_urls, video_url")
-          .eq("id", vehicleId).eq("status", "active").maybeSingle()
-          .abortSignal(AbortSignal.timeout(15000));
+          .eq("id", vehicleId).eq("status", "active").maybeSingle(), 15000);
         if (!alive) return;
         if (error || !data) setError("This vehicle listing is unavailable or no longer active.");
         else setCar(data as Vehicle);
