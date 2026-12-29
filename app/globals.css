@@ -1550,3 +1550,52 @@ main .shelf-card-image img{
   height:70px!important;
  }
 }
+
+
+/* Premium full-width vehicle photography: soft-fill backdrop + complete car image */
+main .shelf-card-image,
+main .car-photo{
+ position:relative!important;
+ isolation:isolate!important;
+ overflow:hidden!important;
+ background:#E8ECF2!important;
+}
+main .shelf-card-image .shelf-image-backdrop,
+main .car-photo .car-image-backdrop{
+ position:absolute!important;
+ inset:0!important;
+ z-index:0!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+ object-position:center!important;
+ padding:0!important;
+ filter:blur(16px)!important;
+ transform:scale(1.12)!important;
+ opacity:.48!important;
+}
+main .shelf-card-image .shelf-image-backdrop{opacity:.42!important}
+main .shelf-card-image .shelf-image-main,
+main .car-photo .car-image-main{
+ position:relative!important;
+ z-index:1!important;
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ padding:8px!important;
+ box-sizing:border-box!important;
+ filter:drop-shadow(0 8px 10px rgba(20,28,45,.16))!important;
+}
+main .shelf-card-image>span,
+main .car-photo .car-tag,
+main .car-photo .car-availability,
+main .car-photo .car-image-open{z-index:3!important}
+main .car-photo:after{z-index:2!important;pointer-events:none!important}
+main .shelf-card:hover .shelf-image-main,
+main .car-card:hover .car-image-main{transform:scale(1.025)!important}
+@media(max-width:600px){
+ main .shelf-card-image{height:clamp(190px,58vw,245px)!important}
+ main .car-photo{aspect-ratio:4/3!important;height:auto!important}
+}
