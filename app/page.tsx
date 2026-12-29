@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from "react";
 import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck, BadgeCheck, Headset, ClipboardCheck, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
 import KetamLoader from "@/components/KetamLoader";
+import { withTimeout } from "@/lib/withTimeout";
 
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
@@ -57,9 +58,9 @@ export default function Home() {
       setLoadError(false);
       try {
         const supabase = createClient();
-        const { data, error } = await supabase.from("vehicles")
+        const { data, error } = await withTimeout(supabase.from("vehicles")
           .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, transmission, body_type, location, county, image_urls, video_url, featured, created_at")
-          .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false }).abortSignal(AbortSignal.timeout(15000));
+          .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false }), 15000);
         if (error) throw error;
         if (active) setCars((data ?? []) as Vehicle[]);
         try {
