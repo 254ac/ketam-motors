@@ -12,10 +12,8 @@ export const metadata: Metadata = {
   description: "Find pre-owned cars in Mombasa and across Kenya through KETAM MOTORS. Explore reviewed dealer listings, request a vehicle and arrange a private enquiry.",
   applicationName: "KETAM MOTORS",
   keywords: ["used cars Kenya", "pre-owned cars Mombasa", "cars for sale Kenya", "second hand cars Kenya", "Mombasa car dealers", "KETAM MOTORS"],
-  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
-    url: siteUrl,
     siteName: "KETAM MOTORS",
     title: "Used Cars in Mombasa, Kenya | KETAM MOTORS",
     description: "Explore pre-owned vehicles from reviewed dealer partners. Trust Moves Us.",
