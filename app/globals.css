@@ -1327,3 +1327,21 @@ main .hero-proof{color:#F4F4F4}
  .info-page h2{font-size:19px}
  .footer-info-links{gap:12px}
 }
+
+
+/* Preserve complete vehicle photography across homepage cards and shelves */
+main .car-photo{background:#F0F2F5!important}
+main .car-photo img{
+ object-fit:contain!important;
+ object-position:center!important;
+ padding:8px!important;
+ box-sizing:border-box!important;
+}
+main .car-card:hover .car-photo img{transform:none!important}
+main .shelf-card-image{background:#F0F2F5!important}
+main .shelf-card-image img{
+ object-fit:contain!important;
+ object-position:center!important;
+ padding:7px!important;
+ box-sizing:border-box!important;
+}
