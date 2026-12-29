@@ -1283,3 +1283,47 @@ main .hero-proof{color:#F4F4F4}
 @keyframes ketam-gear-clockwise{to{transform:rotate(360deg)}}
 @keyframes ketam-gear-counter{to{transform:rotate(-360deg)}}
 @media(prefers-reduced-motion:reduce){.ketam-gear-large,.ketam-gear-small{animation:none!important}}
+
+
+/* KETAM trust pages and recovery states */
+.info-page{min-height:100vh;background:#F5F7FB;color:#182033;padding:0 22px 70px}
+.info-page>header{max-width:1120px;margin:0 auto;height:82px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #E2E7F0}
+.info-page>header>a{color:#59657A;text-decoration:none;font-size:13px;font-weight:700}
+.info-page .info-brand{font:900 19px/1 "Sora",sans-serif;letter-spacing:.04em;color:#123CCB}
+.info-brand span{color:#FF7139}
+.info-page article{max-width:820px;margin:0 auto;padding:66px 0 20px}
+.info-kicker{color:#E96835!important;font-size:11px!important;font-weight:900;letter-spacing:.18em;text-transform:uppercase}
+.info-page h1{max-width:760px;margin:12px 0 22px;font:800 clamp(36px,6vw,62px)/1.08 "Sora",sans-serif;letter-spacing:-.045em;color:#151B2B}
+.info-page h2{margin:38px 0 12px;font:800 22px/1.25 "Sora",sans-serif;color:#172039}
+.info-page p,.info-page li{font-size:15px;line-height:1.85;color:#526078}
+.info-page ul,.info-page ol{padding-left:24px}
+.info-page li{padding:4px 0}
+.info-page a:not(.info-primary):not(.info-secondary){color:#123CCB}
+.info-note{margin-top:30px;padding:17px 19px;border-left:3px solid #FF7139;background:#FFF0E9;border-radius:0 9px 9px 0}
+.info-primary,.info-secondary{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 19px;border-radius:8px;text-decoration:none;font-weight:800;font-size:13px}
+.info-primary{background:#123CCB;color:#fff!important}
+.info-secondary{background:#fff;color:#123CCB;border:1px solid #DCE3F0}
+.contact-actions{display:flex;flex-wrap:wrap;gap:12px;margin:26px 0}
+.footer-info-links{display:flex;flex-wrap:wrap;justify-content:center;gap:18px;margin:16px 0}
+.footer-info-links a{color:inherit;text-decoration:none;font-size:11px;font-weight:700}
+.footer-info-links a:hover{text-decoration:underline}
+.collection-error button,.vehicle-detail-loading button{border:0;border-radius:7px;background:#123CCB;color:#fff;padding:12px 18px;font-weight:800;cursor:pointer}
+.collection-error{display:flex;flex-direction:column;align-items:center;gap:12px}
+.ketam-loading{min-height:360px}
+.ketam-error-page{min-height:100svh;display:grid;place-items:center;padding:24px;background:#080A0E;color:#F5F7FA}
+.ketam-error-card{max-width:560px;padding:34px;border:1px solid #2B3440;border-radius:16px;background:#11151C}
+.ketam-error-kicker{color:#FF8758;font-size:10px;font-weight:900;letter-spacing:.18em}
+.ketam-error-card h1{font:800 clamp(30px,6vw,46px)/1.12 "Sora",sans-serif;margin:14px 0}
+.ketam-error-card p{color:#AAB3C1;line-height:1.7}
+.ketam-error-card>div{display:flex;flex-wrap:wrap;gap:12px;margin-top:22px}
+.ketam-error-card button,.ketam-error-card a{border:1px solid #FF7139;border-radius:7px;background:#FF7139;color:#111!important;padding:12px 16px;text-decoration:none;font-weight:800;cursor:pointer}
+.ketam-error-card a+ a{background:transparent;color:#F3F5F8!important;border-color:#3A4554}
+@media(max-width:600px){
+ .info-page{padding:0 17px 45px}
+ .info-page>header{height:68px}
+ .info-page>header>a{font-size:11px}
+ .info-page article{padding-top:42px}
+ .info-page p,.info-page li{font-size:14px}
+ .info-page h2{font-size:19px}
+ .footer-info-links{gap:12px}
+}
