@@ -2,6 +2,7 @@
 
 import { FormEvent, useEffect, useState } from "react";
 import { createClient } from "@/lib/supabase/client";
+import KetamLoader from "@/components/KetamLoader";
 import { ArrowLeft, CarFront, CheckCircle2, Clock3, LogOut, Menu, X, Plus, ShieldCheck, UploadCloud } from "lucide-react";
 
 type Dealer = {
@@ -44,6 +45,7 @@ const supabase = createClient();
 
 export default function DealerPortal() {
   const [mode, setMode] = useState<"login" | "signup">("login");
+  const [checkingSession, setCheckingSession] = useState(true);
   const [user, setUser] = useState<{ id: string; email?: string } | null>(null);
   const [dealer, setDealer] = useState<Dealer | null>(null);
   const [vehicles, setVehicles] = useState<Vehicle[]>([]);
@@ -61,26 +63,32 @@ export default function DealerPortal() {
   const [video, setVideo] = useState<File | null>(null);
 
   useEffect(() => {
-    supabase.auth.getSession().then(({ data }) => {
+    let active = true;
+    supabase.auth.getSession().then(async ({ data }) => {
       const sessionUser = data.session?.user;
       if (sessionUser) {
         setUser({ id: sessionUser.id, email: sessionUser.email });
-        loadDealer(sessionUser.id);
+        await loadDealer(sessionUser.id);
       }
+    }).catch(() => {
+      if (active) setError("We could not check your sign-in session. Please refresh and try again.");
+    }).finally(() => {
+      if (active) setCheckingSession(false);
     });
-    const { data: listener } = supabase.auth.onAuthStateChange((_event, session) => {
+    const { data: listener } = supabase.auth.onAuthStateChange(async (_event, session) => {
       const sessionUser = session?.user;
       if (sessionUser) {
         setUser({ id: sessionUser.id, email: sessionUser.email });
-        loadDealer(sessionUser.id);
+        await loadDealer(sessionUser.id);
       } else {
         setUser(null);
         setDealer(null);
         setVehicles([]);
         setEnquiries([]);
       }
+      if (active) setCheckingSession(false);
     });
-    return () => listener.subscription.unsubscribe();
+    return () => { active = false; listener.subscription.unsubscribe(); };
   }, []);
 
   async function loadDealer(userId: string) {
@@ -197,6 +205,8 @@ export default function DealerPortal() {
     <label className="dealer-field"><span>{label}</span><input type={type} value={value} onChange={e => onChange(e.target.value)} required={required} /></label>
   );
 
+  if (checkingSession) return <KetamLoader label="Checking dealer access" />;
+
   return (
     <main className="dealer-portal">
       <header className="dealer-top"><a href="/" className="dealer-back"><ArrowLeft size={16}/> KETAM MOTORS</a><span>DEALER PORTAL</span></header>
@@ -211,7 +221,7 @@ export default function DealerPortal() {
             <form onSubmit={authenticate} className="dealer-form">
               {field("Email address", email, setEmail, "email")}
               {field("Password", password, setPassword, "password")}
-              {mode === "signup" && <p className="dealer-hint">Use at least 8 characters. You may need to confirm your email before continuing.</p>{mode === "signup" && <p className="dealer-hint">Creating an account does not make your dealership verified. Submit your business details for review; vehicle publishing is unlocked only after KETAM approves your dealer profile. See our <a href="/terms">marketplace terms</a> and <a href="/privacy">privacy notice</a>.</p>}}
+              {mode === "signup" && <><p className="dealer-hint">Use at least 8 characters. You may need to confirm your email before continuing.</p><p className="dealer-hint">Creating an account does not make your dealership verified. Submit your business details for review; vehicle publishing is unlocked only after KETAM approves your dealer profile. See our <a href="/terms">marketplace terms</a> and <a href="/privacy">privacy notice</a>.</p></>}
               <button className="dealer-submit" disabled={busy}>{busy ? "PLEASE WAIT…" : mode === "login" ? "Sign in" : "Create account"} <span>→</span></button>
             </form>
             <p className="dealer-switch">{mode === "login" ? "New to the network?" : "Already registered?"} <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setNotice(""); }}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
