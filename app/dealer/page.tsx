@@ -211,7 +211,7 @@ export default function DealerPortal() {
             <form onSubmit={authenticate} className="dealer-form">
               {field("Email address", email, setEmail, "email")}
               {field("Password", password, setPassword, "password")}
-              {mode === "signup" && <p className="dealer-hint">Use at least 8 characters. You may need to confirm your email before continuing.</p>}
+              {mode === "signup" && <p className="dealer-hint">Use at least 8 characters. You may need to confirm your email before continuing.</p>{mode === "signup" && <p className="dealer-hint">Creating an account does not make your dealership verified. Submit your business details for review; vehicle publishing is unlocked only after KETAM approves your dealer profile. See our <a href="/terms">marketplace terms</a> and <a href="/privacy">privacy notice</a>.</p>}}
               <button className="dealer-submit" disabled={busy}>{busy ? "PLEASE WAIT…" : mode === "login" ? "Sign in" : "Create account"} <span>→</span></button>
             </form>
             <p className="dealer-switch">{mode === "login" ? "New to the network?" : "Already registered?"} <button onClick={() => { setMode(mode === "login" ? "signup" : "login"); setError(""); setNotice(""); }}>{mode === "login" ? "Create an account" : "Sign in"}</button></p>
