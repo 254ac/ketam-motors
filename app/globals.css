@@ -1599,3 +1599,32 @@ main .car-card:hover .car-image-main{transform:scale(1.025)!important}
  main .shelf-card-image{height:clamp(190px,58vw,245px)!important}
  main .car-photo{aspect-ratio:4/3!important;height:auto!important}
 }
+
+
+/* Homepage vehicle photos should fill their image containers */
+main .shelf-card-image,
+main .car-photo{
+ overflow:hidden!important;
+ background:#E8ECF2!important;
+}
+main .shelf-card-image .shelf-image-backdrop,
+main .car-photo .car-image-backdrop{
+ display:none!important;
+}
+main .shelf-card-image .shelf-image-main,
+main .car-photo .car-image-main,
+main .shelf-card-image>img,
+main .car-photo>img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:cover!important;
+ object-position:center center!important;
+ padding:0!important;
+ box-sizing:border-box!important;
+ filter:none!important;
+}
+@media(max-width:600px){
+ main .shelf-card-image{height:clamp(190px,58vw,245px)!important}
+ main .car-photo{aspect-ratio:4/3!important;height:auto!important}
+}
