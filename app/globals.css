@@ -1385,3 +1385,40 @@ main .shelf-card-image img{
  .vehicle-gallery-main,.vehicle-gallery-main>img{min-height:0!important;height:auto!important}
  .vehicle-gallery-main>img{aspect-ratio:4/3}
 }
+
+
+/* Vehicle detail gallery: show the entire uploaded photograph */
+.vehicle-gallery-main{
+ background:#F0F2F5!important;
+ min-height:0!important;
+}
+.vehicle-gallery-main>img{
+ display:block!important;
+ width:100%!important;
+ height:min(68vh,680px)!important;
+ min-height:300px!important;
+ max-height:680px!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+ padding:12px!important;
+ box-sizing:border-box!important;
+ background:#F0F2F5!important;
+}
+.vehicle-gallery-thumbnails button{
+ background:#F0F2F5!important;
+}
+.vehicle-gallery-thumbnails img{
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ padding:3px!important;
+ box-sizing:border-box!important;
+}
+@media(max-width:700px){
+ .vehicle-gallery-main>img{
+  height:min(58vh,460px)!important;
+  min-height:240px!important;
+  padding:8px!important;
+ }
+}
