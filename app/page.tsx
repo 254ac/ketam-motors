@@ -3,6 +3,7 @@
 import { useEffect, useMemo, useState } from "react";
 import { Search, ArrowRight, Menu, X, CarFront, MapPin, Gauge, Fuel, ShieldCheck, BadgeCheck, Headset, ClipboardCheck, Sparkles } from "lucide-react";
 import { createClient } from "@/lib/supabase/client";
+import KetamLoader from "@/components/KetamLoader";
 
 type Vehicle = {
   id: string; make: string; model: string; trim: string | null; year: number;
@@ -32,6 +33,7 @@ export default function Home() {
   const [popularity, setPopularity] = useState<Record<string, number>>({});
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [retryCount, setRetryCount] = useState(0);
   const [query, setQuery] = useState("");
   const [type, setType] = useState("All");
   const [make, setMake] = useState("All");
@@ -51,11 +53,13 @@ export default function Home() {
   useEffect(() => {
     let active = true;
     async function loadVehicles() {
+      setLoading(true);
+      setLoadError(false);
       try {
         const supabase = createClient();
         const { data, error } = await supabase.from("vehicles")
           .select("id, make, model, trim, year, price_kes, mileage_km, fuel_type, transmission, body_type, location, county, image_urls, video_url, featured, created_at")
-          .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false });
+          .eq("status", "active").order("featured", { ascending: false }).order("created_at", { ascending: false }).abortSignal(AbortSignal.timeout(15000));
         if (error) throw error;
         if (active) setCars((data ?? []) as Vehicle[]);
         try {
@@ -74,7 +78,7 @@ export default function Home() {
     }
     loadVehicles();
     return () => { active = false; };
-  }, []);
+  }, [retryCount]);
 
   const makes = Array.from(new Set(cars.map(car => car.make).filter(Boolean))).sort();
   const models = Array.from(new Set(cars.filter(car => make === "All" || car.make === make).map(car => car.model).filter(Boolean))).sort();
@@ -184,8 +188,8 @@ export default function Home() {
         <button type="button" onClick={clearFilters}>Clear filters</button>
       </div>
       <div className="results-line"><div>{loading ? "LOADING VEHICLES…" : `${filtered.length} ${filtered.length === 1 ? "ACTIVE VEHICLE" : "ACTIVE VEHICLES"} FOUND`} <span>Matching your selected filters</span></div><label className="sort-control">SORT BY <select value={sortOrder} onChange={e => setSortOrder(e.target.value)}><option value="newest">Featured & newest</option><option value="price_low">Price: low to high</option><option value="price_high">Price: high to low</option><option value="year_new">Newest year</option><option value="year_old">Oldest year</option></select></label></div>
-      {loadError ? <div className="empty"><ShieldCheck size={25}/><p>Our collection is temporarily unavailable. Please try again shortly.</p></div>
-      : loading ? <div className="empty"><CarFront size={28}/><p>Preparing the collection…</p></div>
+      {loadError ? <div className="empty collection-error"><ShieldCheck size={25}/><p>Our collection could not be loaded. Check your connection and try again.</p><button type="button" onClick={() => setRetryCount(value => value + 1)}>Retry loading vehicles</button></div>
+      : loading ? <KetamLoader label="Loading available vehicles" />
       : filtered.length === 0 ? <div className="empty"><CarFront size={28}/><p>{cars.length === 0 ? "Our first selected vehicles are being prepared. Check back soon." : "No matching vehicles. Try another search."}</p></div>
       : <div className="car-grid">{filtered.map(car => {
         const title = `${car.make} ${car.model}${car.trim ? " " + car.trim : ""}`;
@@ -218,6 +222,6 @@ export default function Home() {
 
     <section className="dealer-band" id="dealers"><div><div className="eyebrow">FOR SELECTED DEALERS</div><h2>Meet your next<br/>serious buyer.</h2><p>Join our dealer network and present your vehicles to buyers across Kenya.</p><a href="/dealer" target="_blank" rel="noreferrer" className="dealer-btn">Dealer sign in / register <ArrowRight size={17}/></a></div><div className="dealer-art"><div className="orbit orbit-one"/><div className="orbit orbit-two"/><CarFront size={112} strokeWidth={1}/><span>TRUST MOVES US.</span></div></section>
 
-    <footer><a className="brand footer-brand" href="#"><BrandMark size={40} /><span><b>KETAM</b><small>MOTORS</small></span></a><p>Trust Moves Us.</p><div className="footer-contact"><a href="tel:+254796710100">Call +254 796 710 100</a><a href={contact} target="_blank" rel="noreferrer">WhatsApp our team</a></div><a className="admin-footer-link" href="/admin">Admin access</a><small>© {new Date().getFullYear()} KETAM MOTORS</small></footer>
+    <footer><a className="brand footer-brand" href="#"><BrandMark size={40} /><span><b>KETAM</b><small>MOTORS</small></span></a><p>Trust Moves Us.</p><div className="footer-contact"><a href="tel:+254796710100">Call +254 796 710 100</a><a href={contact} target="_blank" rel="noreferrer">WhatsApp our team</a></div><nav className="footer-info-links" aria-label="Marketplace information"><a href="/about">About</a><a href="/buyer-guide">Buyer guide</a><a href="/contact">Contact</a><a href="/privacy">Privacy</a><a href="/terms">Terms</a></nav><a className="admin-footer-link" href="/admin">Admin access</a><small>© {new Date().getFullYear()} KETAM MOTORS</small></footer>
   </main>;
 }
