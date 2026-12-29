@@ -1422,3 +1422,131 @@ main .shelf-card-image img{
   padding:8px!important;
  }
 }
+
+
+/* Final responsive vehicle gallery layout */
+.vehicle-gallery-layout{
+ display:grid!important;
+ grid-template-columns:minmax(0,1fr) 230px!important;
+ gap:14px!important;
+ width:100%!important;
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+.vehicle-gallery-main{
+ position:relative!important;
+ display:block!important;
+ width:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ height:auto!important;
+ aspect-ratio:4/3!important;
+ overflow:hidden!important;
+ border-radius:16px!important;
+ background:#EEF1F5!important;
+ box-shadow:0 12px 32px rgba(21,27,43,.08)!important;
+}
+.vehicle-gallery-main>img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ min-width:0!important;
+ min-height:0!important;
+ max-height:none!important;
+ object-fit:contain!important;
+ object-position:center center!important;
+ padding:8px!important;
+ box-sizing:border-box!important;
+ background:#EEF1F5!important;
+}
+.vehicle-gallery-nav{
+ position:absolute!important;
+ left:12px!important;
+ right:12px!important;
+ bottom:12px!important;
+ width:auto!important;
+ min-width:0!important;
+ max-width:calc(100% - 24px)!important;
+ height:auto!important;
+ min-height:48px!important;
+ display:flex!important;
+ flex-wrap:nowrap!important;
+ align-items:center!important;
+ justify-content:space-between!important;
+ gap:4px!important;
+ padding:6px 8px!important;
+ box-sizing:border-box!important;
+ border-radius:10px!important;
+ overflow:hidden!important;
+}
+.vehicle-gallery-nav button{
+ flex:0 1 auto!important;
+ min-width:0!important;
+ max-width:42%!important;
+ padding:9px 5px!important;
+ white-space:nowrap!important;
+ font-size:clamp(10px,2.5vw,12px)!important;
+}
+.vehicle-gallery-nav span{
+ flex:0 0 auto!important;
+ white-space:nowrap!important;
+ font-size:11px!important;
+}
+.vehicle-gallery-side{
+ min-width:0!important;
+ box-sizing:border-box!important;
+}
+.vehicle-gallery-thumbnails button{
+ min-width:0!important;
+ overflow:hidden!important;
+ background:#EEF1F5!important;
+}
+.vehicle-gallery-thumbnails img{
+ display:block!important;
+ width:100%!important;
+ height:100%!important;
+ object-fit:contain!important;
+ object-position:center!important;
+ padding:3px!important;
+ box-sizing:border-box!important;
+ background:#EEF1F5!important;
+}
+@media(max-width:700px){
+ .vehicle-gallery-layout{
+  grid-template-columns:minmax(0,1fr)!important;
+  gap:10px!important;
+ }
+ .vehicle-gallery-main{
+  width:100%!important;
+  aspect-ratio:4/3!important;
+  min-height:0!important;
+ }
+ .vehicle-gallery-main>img{
+  width:100%!important;
+  height:100%!important;
+  min-height:0!important;
+  padding:8px!important;
+ }
+ .vehicle-gallery-nav{
+  left:10px!important;
+  right:10px!important;
+  bottom:10px!important;
+  max-width:calc(100% - 20px)!important;
+  min-height:44px!important;
+  padding:5px 6px!important;
+ }
+ .vehicle-gallery-nav button{padding:8px 4px!important}
+ .vehicle-gallery-side{width:100%!important;max-width:100%!important}
+ .vehicle-gallery-thumbnails{
+  display:flex!important;
+  width:100%!important;
+  max-width:100%!important;
+  overflow-x:auto!important;
+  gap:9px!important;
+ }
+ .vehicle-gallery-thumbnails button{
+  flex:0 0 92px!important;
+  width:92px!important;
+  height:70px!important;
+ }
+}
