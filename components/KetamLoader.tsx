@@ -1,6 +1,6 @@
 export default function KetamLoader({ label = "Preparing your journey" }: { label?: string }) {
   return (
-    <main className="ketam-loading" role="status" aria-live="polite" aria-label="Loading KETAM MOTORS">
+    <div className="ketam-loading" role="status" aria-live="polite" aria-label="Loading KETAM MOTORS">
       <div className="ketam-loading-inner">
         <div className="ketam-gears" aria-hidden="true">
           <svg className="ketam-gear ketam-gear-large" viewBox="0 0 100 100">
@@ -19,6 +19,6 @@ export default function KetamLoader({ label = "Preparing your journey" }: { labe
         <div className="ketam-loading-track" aria-hidden="true"><i /></div>
         <div className="ketam-loading-caption">{label}</div>
       </div>
-    </main>
+    </div>
   );
 }
